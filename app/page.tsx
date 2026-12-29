@@ -20,21 +20,22 @@ export default async function Home() {
   return (
     <>
       <section className="on-dark relative mx-[calc(50%-50vw)] -mt-8 overflow-hidden bg-[#060606] text-white sm:-mt-12">
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col px-5 pt-12 sm:pt-16 xl:min-h-[min(40rem,calc(100svh-9rem))] xl:justify-center xl:py-16">
-          <h1 className="text-[2.5rem] leading-[1.18] font-bold tracking-[-0.02em] sm:text-5xl xl:max-w-[9em] sm:leading-[1.2]">
+        <Image
+          src={hero} alt="" fill preload sizes="(min-width: 1024px) 100vw, 200vw"
+          className="object-cover object-[72%_50%] lg:object-[50%_70%]"
+        />
+        {/* Keeps the text readable: dark from the top on a phone, from the left on wider screens. */}
+        <div className="absolute inset-0 bg-linear-to-b from-black/75 via-black/55 to-black/10 lg:bg-linear-to-r lg:from-black/70 lg:via-black/30 lg:to-transparent" />
+        <div className="relative mx-auto flex min-h-[min(44rem,calc(100svh-11rem))] max-w-5xl flex-col px-5 pt-12 pb-56 sm:pt-20 lg:min-h-[min(44rem,calc(100svh-9rem))] lg:justify-center lg:py-20">
+          <h1 className="text-[2.5rem] leading-[1.18] font-bold tracking-[-0.02em] sm:text-5xl lg:max-w-[9em] sm:leading-[1.2]">
             버클리음대 졸업생에게 1:1로 배우는 음악
           </h1>
-          <p className="mt-5 max-w-sm text-lg leading-relaxed text-[#d0d0d0]">
+          <p className="mt-5 max-w-sm text-lg leading-relaxed text-[#e2e2e2]">
             분야와 목표를 알려 주시면 맞는 선생님을 연결해 드립니다. 레슨은 온라인으로 진행합니다.
           </p>
           <Link href="/apply" className="btn btn-primary mt-8 w-full sm:w-auto sm:self-start sm:px-12">레슨 신청</Link>
           <Link href="/tutors" className="mt-2 self-center py-2.5 font-medium underline underline-offset-4 sm:self-start">선생님 직접 고르기</Link>
         </div>
-        {/* Below the text on a phone, behind it on wider screens. */}
-        <Image
-          src={hero} alt="" preload sizes="(min-width: 1280px) 1152px, (min-width: 640px) 100vw, 150vw"
-          className="mt-8 aspect-5/4 w-full object-cover object-[74%_60%] sm:aspect-video lg:aspect-[21/9] xl:absolute xl:inset-y-0 xl:right-0 xl:mt-0 xl:aspect-auto xl:h-full xl:w-6xl xl:object-right xl:mask-l-from-75% xl:mask-l-to-100%"
-        />
       </section>
 
       <section className="mt-14 sm:mt-24">
