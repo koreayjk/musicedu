@@ -80,7 +80,7 @@ export function Consent({ items, purpose, retention, error }: {
       </dl>
       <label className="mt-3 flex min-h-11 items-center gap-3 font-semibold">
         <input
-          type="checkbox" name="privacy_agreed" className="size-5 shrink-0 accent-pine"
+          type="checkbox" name="privacy_agreed" className="size-5 shrink-0 accent-ink"
           aria-required aria-invalid={Boolean(error)} aria-describedby={error ? "privacy_agreed-error" : undefined}
         />
         개인정보 수집에 동의합니다

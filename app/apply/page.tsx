@@ -16,7 +16,7 @@ export default async function ApplyPage({ searchParams }: {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-3xl font-extrabold tracking-tight">레슨 신청</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight">레슨 신청</h1>
       <p className="mt-3 text-muted">신청서를 확인한 뒤 적어 주신 연락처로 연락드립니다.</p>
 
       {tutor ? (
@@ -28,12 +28,12 @@ export default async function ApplyPage({ searchParams }: {
             </p>
             <p className="text-sm text-muted">{tutor.specialty}, 시간당 {formatWon(tutor.hourly_rate_krw)}</p>
           </div>
-          <Link href="/tutors" className="shrink-0 py-2 font-medium text-pine underline underline-offset-4">변경</Link>
+          <Link href="/tutors" className="shrink-0 py-2 font-medium text-ink underline underline-offset-4">변경</Link>
         </div>
       ) : (
         <p className="panel mt-6">
           선생님을 정하지 않아도 신청할 수 있습니다. 직접 고르려면{" "}
-          <Link href="/tutors" className="font-semibold text-pine underline underline-offset-4">튜터 찾기</Link>에서 선택해 주세요.
+          <Link href="/tutors" className="font-semibold text-ink underline underline-offset-4">튜터 찾기</Link>에서 선택해 주세요.
         </p>
       )}
       <ApplyForm tutorId={tutor?.id} fieldId={tutor && fieldOfMajor(tutor.major)?.id} retention={PRIVACY_RETENTION} />

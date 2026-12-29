@@ -11,19 +11,19 @@ export const metadata: Metadata = {
   robots: DEMO_MODE ? { index: false, follow: false } : undefined,
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#0d0d0d" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
       <body className="flex min-h-dvh flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] font-sans antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:p-3">본문으로 건너뛰기</a>
-        <header className="sticky top-0 z-20 border-b border-line bg-white">
+        <header className="on-dark sticky top-0 z-20 bg-ink text-white">
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
-            <Link href="/" className="py-2 text-lg font-extrabold tracking-tight text-pine">뮤직에듀</Link>
+            <Link href="/" className="py-2 text-lg font-extrabold tracking-tight">뮤직에듀</Link>
             <nav aria-label="주 메뉴" className="-mr-3 flex text-[15px] font-medium">
-              <Link href="/tutors" className="px-3 py-3 hover:text-pine">튜터 찾기</Link>
-              <Link href="/about" className="px-3 py-3 hover:text-pine">서비스 소개</Link>
+              <Link href="/tutors" className="px-3 py-3 underline-offset-8 hover:underline">튜터 찾기</Link>
+              <Link href="/about" className="px-3 py-3 underline-offset-8 hover:underline">서비스 소개</Link>
             </nav>
           </div>
         </header>

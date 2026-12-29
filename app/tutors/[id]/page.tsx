@@ -30,16 +30,16 @@ export default async function TutorPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link href="/tutors" className="inline-block py-2 font-medium text-pine underline underline-offset-4">튜터 목록</Link>
+      <Link href="/tutors" className="inline-block py-2 font-medium text-ink underline underline-offset-4">튜터 목록</Link>
 
       <div className="mt-4 flex items-center gap-5">
         <Avatar tutor={tutor} large />
         <div>
           <div className="flex flex-wrap items-center gap-x-2.5">
-            <h1 className="text-3xl font-extrabold tracking-tight">{tutor.name}</h1>
+            <h1 className="text-4xl font-extrabold tracking-tight">{tutor.name}</h1>
             {tutor.is_sample && <SampleBadge />}
           </div>
-          <p className="mt-1 text-lg font-medium text-pine">{tutor.specialty}</p>
+          <p className="mt-1 text-lg font-medium text-ink">{tutor.specialty}</p>
           <p className="text-sm text-muted">{fieldOfMajor(tutor.major)?.label}</p>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default async function TutorPage({ params }: Props) {
       <Section title="수업 과목">
         <ul className="flex flex-wrap gap-2">
           {tutor.subjects.map((s) => (
-            <li key={s} className="rounded-md bg-pine-soft px-3 py-1.5 font-medium text-pine-deep">{s}</li>
+            <li key={s} className="rounded-xs bg-soft px-3 py-1.5 font-medium text-ink">{s}</li>
           ))}
         </ul>
       </Section>
@@ -72,7 +72,7 @@ export default async function TutorPage({ params }: Props) {
       </Section>
 
       <Section title="경력">
-        <ul className="list-disc space-y-1.5 pl-5 marker:text-pine">
+        <ul className="list-disc space-y-1.5 pl-5 marker:text-brand">
           {tutor.career.map((c) => <li key={c}>{c}</li>)}
         </ul>
         <p className="mt-3 text-sm text-muted">경력은 튜터 본인이 작성한 내용입니다.</p>

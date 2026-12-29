@@ -1,7 +1,7 @@
 export function KakaoButton({ url }: { url?: string }) {
   if (!url)
     return (
-      <button type="button" disabled className="btn flex-1 bg-[#eceeed] px-3 text-muted">
+      <button type="button" disabled className="btn flex-1 bg-soft px-3 text-muted">
         카톡 상담 준비 중
       </button>
     );

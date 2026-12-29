@@ -25,7 +25,7 @@ const FAQ = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-3xl font-extrabold tracking-tight">서비스 소개</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight">서비스 소개</h1>
       <p className="mt-4 text-lg leading-relaxed">
         뮤직에듀는 버클리음대를 졸업한 한국인 음악인과 1:1 레슨을 받고 싶은 학생을 연결합니다.
       </p>
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <details key={q} className="group">
               <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
                 {q}
-                <span aria-hidden className="text-xl font-normal text-pine transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden className="text-2xl font-normal text-brand transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="pb-4 leading-relaxed text-muted">{a}</p>
             </details>
@@ -57,7 +57,7 @@ function Steps({ title, items }: { title: string; items: string[][] }) {
       <ol className="mt-5 space-y-5">
         {items.map(([name, text], i) => (
           <li key={name} className="flex gap-4">
-            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-pine-soft font-bold text-pine-deep">{i + 1}</span>
+            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-ink font-bold text-white">{i + 1}</span>
             <div>
               <h3 className="pt-1 font-semibold">{name}</h3>
               <p className="mt-0.5 leading-relaxed text-muted">{text}</p>

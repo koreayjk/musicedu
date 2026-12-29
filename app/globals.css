@@ -3,16 +3,16 @@
 
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --color-paper: #f4f6f5;
-  --color-ink: #15211d;
-  --color-muted: #55635d;
-  --color-line: #d9e0dc;
-  --color-pine: #0e5545;
-  --color-pine-deep: #0a4034;
-  --color-pine-soft: #e3eeea;
+  --color-paper: #ffffff;
+  --color-ink: #0d0d0d;
+  --color-muted: #5a5a5a;
+  --color-line: #d4d4d4;
+  --color-brand: #c8102e;
+  --color-brand-deep: #9f0b23;
+  --color-soft: #f2f2f2;
   --color-sample: #8a4b00;
   --color-sample-soft: #fdf0d9;
-  --color-danger: #b3261e;
+  --color-danger: #a30d22;
   --color-kakao: #fee500;
 }
 
@@ -26,23 +26,25 @@
     color: var(--color-ink);
     word-break: keep-all;
     overflow-wrap: anywhere;
+    overflow-x: clip; /* full-bleed sections use 100vw */
   }
   h1, h2, h3 { text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
   button, select, summary, input[type="checkbox"] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: #fff; }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-semibold transition-colors;
+    @apply inline-flex min-h-12 items-center justify-center rounded-xs px-5 text-base font-semibold transition-colors;
   }
-  .btn-primary { @apply bg-pine text-white hover:bg-pine-deep disabled:opacity-60; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-deep disabled:opacity-60; }
   .btn-kakao { @apply bg-kakao text-[#191600] hover:bg-[#f5dc00]; }
   /* 16px text keeps iOS from zooming in on focus. */
   .control {
-    @apply block min-h-12 w-full rounded-lg border border-[#8b9992] bg-white px-3.5 py-2.5 text-base placeholder:text-[#6b7872] aria-invalid:border-danger;
+    @apply block min-h-12 w-full rounded-xs border border-[#767676] bg-white px-3.5 py-2.5 text-base placeholder:text-[#6e6e6e] aria-invalid:border-danger;
   }
-  .panel { @apply rounded-xl border border-line bg-white p-5 sm:p-6; }
+  .panel { @apply rounded-xs border border-line bg-white p-5 sm:p-6; }
 }

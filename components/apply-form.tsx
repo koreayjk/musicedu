@@ -20,7 +20,7 @@ export function ApplyForm({ tutorId, fieldId, retention }: {
       </Field>
       <div>
         <label className="flex min-h-11 items-center gap-3 font-medium">
-          <input type="checkbox" name="is_minor" checked={minor} onChange={(e) => setMinor(e.target.checked)} className="size-5 shrink-0 accent-pine" />
+          <input type="checkbox" name="is_minor" checked={minor} onChange={(e) => setMinor(e.target.checked)} className="size-5 shrink-0 accent-ink" />
           학생이 만 19세 미만입니다
         </label>
         {minor && (

@@ -48,7 +48,7 @@ export function TutorFinder({ tutors }: { tutors: Tutor[] }) {
             <button
               key={f.id} type="button" aria-pressed={filters.field === f.id}
               onClick={() => set("field", f.id)}
-              className="min-h-11 rounded-full border border-[#b6c2bc] bg-white px-4 text-[15px] font-medium transition-colors hover:border-pine aria-pressed:border-pine aria-pressed:bg-pine aria-pressed:text-white"
+              className="min-h-11 rounded-full border border-[#767676] bg-white px-4 text-[15px] font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
             >
               {f.label}
             </button>
@@ -65,7 +65,7 @@ export function TutorFinder({ tutors }: { tutors: Tutor[] }) {
       <div className="mt-6 flex min-h-11 items-center justify-between">
         <p role="status" className="font-semibold">튜터 {results.length}명</p>
         {active && (
-          <button type="button" onClick={() => update(EMPTY_FILTERS)} className="min-h-11 px-2 text-[15px] font-medium text-pine underline underline-offset-4">
+          <button type="button" onClick={() => update(EMPTY_FILTERS)} className="min-h-11 px-2 text-[15px] font-medium text-ink underline underline-offset-4">
             조건 지우기
           </button>
         )}
@@ -95,7 +95,7 @@ function Pick({ label, value, onChange, options }: {
   return (
     <select
       aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}
-      className={`control ${value ? "border-pine bg-pine-soft font-semibold" : ""}`}
+      className={`control ${value ? "border-ink bg-soft font-semibold" : ""}`}
     >
       <option value="">{label} 전체</option>
       {options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}

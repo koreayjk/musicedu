@@ -10,11 +10,11 @@ export default async function DonePage({ searchParams }: {
   const isTutor = (await searchParams).type === "tutor";
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-3xl font-extrabold tracking-tight">
+      <h1 className="text-4xl font-extrabold tracking-tight">
         {isTutor ? "지원서를 보냈습니다" : "레슨을 신청했습니다"}
       </h1>
       {DEMO_MODE && (
-        <p className="mt-5 rounded-lg bg-sample-soft p-4 font-medium text-sample">
+        <p className="mt-5 rounded-xs bg-sample-soft p-4 font-medium text-sample">
           {SUBMISSIONS === "save"
             ? "시험 접수로 저장했습니다. 시연용 화면이라 실제 상담이나 심사로 이어지지는 않습니다."
             : "시연용 화면이라 입력하신 내용은 저장되거나 전달되지 않았습니다. 실제 서비스에서는 아래처럼 안내합니다."}
@@ -25,7 +25,7 @@ export default async function DonePage({ searchParams }: {
           ? "졸업 서류를 확인한 뒤 이메일로 결과를 알려 드립니다. 승인되면 프로필이 공개됩니다."
           : "신청 내용을 확인한 뒤 적어 주신 연락처로 연락드립니다. 급한 문의는 아래 카카오톡 상담을 이용해 주세요."}
       </p>
-      <Link href="/tutors" className="mt-6 inline-block py-2 font-semibold text-pine underline underline-offset-4">튜터 더 둘러보기</Link>
+      <Link href="/tutors" className="mt-6 inline-block py-2 font-semibold text-ink underline underline-offset-4">튜터 더 둘러보기</Link>
     </div>
   );
 }
