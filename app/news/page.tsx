@@ -16,7 +16,7 @@ export default async function NewsPage() {
   // The list does not need the article text, so leave it out of what the browser downloads.
   const posts = (await getPosts()).map(({ body: _, ...rest }) => rest);
   return (
-    <div className="night on-dark">
+    <div>
       <PhotoBackdrop photo={turntable} />
       <h1 className="pt-6 text-5xl font-bold tracking-tight sm:pt-14 sm:text-7xl">소식</h1>
       <div aria-hidden className="staff mt-6 opacity-50" />

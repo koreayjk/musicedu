@@ -24,7 +24,7 @@ export default async function PostPage({ params }: Props) {
   const field = FIELDS.find((f) => f.id === post.field);
 
   return (
-    <article className="night on-dark mx-auto max-w-2xl">
+    <article className="mx-auto max-w-2xl">
       <PhotoBackdrop photo={POST_PHOTOS[photoOf(post)]} />
       <header className="sm:pt-10">
         <Link href="/news" className="inline-block py-2 font-medium underline underline-offset-4">소식 목록</Link>

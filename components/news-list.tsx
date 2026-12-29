@@ -46,7 +46,7 @@ export function NewsList({ posts }: { posts: PostSummary[] }) {
           <Link
             key={id} href={id ? `/news?category=${id}` : "/news"} replace scroll={false}
             aria-current={id === category ? "true" : undefined}
-            className="flex min-h-11 items-center rounded-xs bg-soft px-4 text-[15px] font-medium transition-colors hover:bg-line aria-[current]:bg-ink aria-[current]:text-paper"
+            className="flex min-h-11 items-center rounded-xs bg-white px-4 text-[15px] font-medium transition-colors hover:bg-line aria-[current]:bg-ink aria-[current]:text-paper"
           >
             {label}
           </Link>
