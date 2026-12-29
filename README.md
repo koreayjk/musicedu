@@ -22,12 +22,16 @@ npm run build
 
 ## 운영자
 
-`/admin`에서 레슨 신청, 튜터 지원, 튜터 프로필을 관리합니다. 운영자를 추가하려면:
+`/admin`에서 레슨 신청, 튜터 지원, 튜터 프로필, 소식을 관리합니다. 운영자를 추가하려면:
 
 1. Supabase 대시보드의 Authentication > Users에서 "Add user"로 이메일과 비밀번호를 만듭니다(Auto Confirm 선택).
 2. SQL Editor에서 권한을 줍니다: `insert into admins (user_id) select id from auth.users where email = '운영자 이메일';`
 
 `admins`에 없는 계정은 로그인해도 아무 정보도 볼 수 없습니다(RLS).
+
+## 소식
+
+글은 `posts` 테이블에 있습니다. 기사나 사진을 옮기지 않고 직접 요약하며, 입시·유학과 학교 소식은 원문 주소와 확인한 날짜가 있어야 공개됩니다. 샘플 글은 개발 서버와 미리보기에서만 보입니다.
 
 ## 신청·지원 접수
 

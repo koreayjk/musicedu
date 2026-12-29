@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { APPLICATION_STATUS, lines, readTutor, REQUEST_STATUS, validateTutor } from "@/lib/admin";
+import { readPost, validatePost } from "@/lib/posts";
 import { requireAdmin, sessionClient } from "@/lib/session";
 import { text, type FormState } from "@/lib/validation";
 
@@ -111,4 +112,31 @@ export async function saveTutor(_: FormState, data: FormData): Promise<FormState
   if (error || !row) return failed("tutor update", error?.code);
   revalidatePath("/", "layout"); // Show the change on the public pages at once.
   return { errors: {}, message: tutor.status === "approved" ? "저장했습니다. 지금 공개 중입니다." : "저장했습니다. 아직 공개되지 않았습니다." };
+}
+
+export async function savePost(_: FormState, data: FormData): Promise<FormState> {
+  const db = await requireAdmin();
+  const post = readPost(data);
+  const errors = validatePost(post);
+  if (Object.keys(errors).length) return { errors, message: "표시된 항목을 확인해 주세요." };
+  const id = text(data, "id");
+  if (!id) {
+    const created = crypto.randomUUID();
+    const { error } = await db.from("posts").insert({ id: created, ...post });
+    if (error) return failed("post insert", error.code);
+    revalidatePath("/", "layout");
+    redirect(`/admin/news/${created}`);
+  }
+  const { data: row, error } = await db.from("posts").update(post).eq("id", id).select("id").maybeSingle();
+  if (error || !row) return failed("post update", error?.code);
+  revalidatePath("/", "layout");
+  return { errors: {}, message: post.status === "published" ? "저장했습니다. 지금 공개 중입니다." : "저장했습니다. 아직 공개되지 않았습니다." };
+}
+
+export async function deletePost(_: FormState, data: FormData): Promise<FormState> {
+  const db = await requireAdmin();
+  const { error } = await db.from("posts").delete().eq("id", text(data, "id"));
+  if (error) return failed("post delete", error.code);
+  revalidatePath("/", "layout");
+  redirect("/admin/news");
 }

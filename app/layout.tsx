@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="py-2 text-lg font-bold tracking-tight">뮤직에듀</Link>
             <nav aria-label="주 메뉴" className="-mr-3 flex text-[15px] font-medium">
               <Link href="/tutors" className="px-3 py-3 underline-offset-8 hover:underline">튜터 찾기</Link>
+              <Link href="/news" className="px-3 py-3 underline-offset-8 hover:underline">소식</Link>
               <Link href="/about" className="px-3 py-3 underline-offset-8 hover:underline">서비스 소개</Link>
             </nav>
           </div>

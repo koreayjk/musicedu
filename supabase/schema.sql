@@ -80,6 +80,28 @@ create table tutor_applications (
   created_at timestamptz not null default now()
 );
 
+-- 소식: written by operators, plain text only.
+create table posts (
+  id uuid primary key default gen_random_uuid(),
+  is_sample boolean not null default false,
+  status text not null default 'draft' check (status in ('draft','published')),
+  category text not null check (category in ('admissions','school','scene')),
+  school text check (length(school) <= 50),
+  title text not null check (length(btrim(title)) between 1 and 100),
+  summary text not null check (length(btrim(summary)) between 1 and 200),
+  body text not null check (length(btrim(body)) between 1 and 5000),
+  field text check (length(field) <= 50),
+  source_name text check (length(source_name) <= 100),
+  source_url text check (source_url ~ '^https://' and length(source_url) <= 500),
+  source_date date,                      -- 원문 발표일
+  checked_on date,                       -- 원문을 확인한 날짜
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint source_has_name check ((source_url is null) = (source_name is null)),
+  constraint samples_cite_nothing check (not is_sample or source_url is null)
+);
+
 create table admins (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -89,6 +111,7 @@ create table admins (
 alter table tutors add column application_id uuid unique references tutor_applications(id) on delete set null;
 
 create index tutors_status_idx on tutors(status);
+create index posts_public_idx on posts(status, published_at desc);
 create index requests_status_idx on lesson_requests(status, created_at desc);
 create index requests_tutor_idx on lesson_requests(tutor_id);
 
@@ -120,16 +143,28 @@ $$;
 create trigger tutors_touch before update on tutors
   for each row execute function private.touch_updated_at();
 
+create function private.touch_post() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_at := now();
+  if new.status = 'published' and new.published_at is null then new.published_at := now(); end if;
+  return new;
+end;
+$$;
+create trigger posts_touch before insert or update on posts
+  for each row execute function private.touch_post();
+
 alter table tutors enable row level security;
+alter table posts enable row level security;
 alter table lesson_requests enable row level security;
 alter table tutor_applications enable row level security;
 alter table admins enable row level security;
 
 -- Privileges first, then row policies. Applicants may fill in only the listed
 -- columns, so they can never set status or admin_note.
-revoke all on tutors, lesson_requests, tutor_applications, admins from anon, authenticated;
-grant select on tutors to anon, authenticated;
-grant insert, update, delete on tutors to authenticated;
+revoke all on tutors, posts, lesson_requests, tutor_applications, admins from anon, authenticated;
+grant select on tutors, posts to anon, authenticated;
+grant insert, update, delete on tutors, posts to authenticated;
 grant insert (tutor_id, student_name, contact, is_minor, guardian_name, field, goal, experience, trial_requested, preferred_time, message, privacy_agreed)
   on lesson_requests to anon, authenticated;
 grant select, update, delete on lesson_requests to authenticated;
@@ -172,6 +207,18 @@ create policy applications_admin_read on tutor_applications
 create policy applications_admin_update on tutor_applications
   for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy applications_admin_delete on tutor_applications
+  for delete to authenticated using ((select private.is_admin()));
+
+-- 누구나: 공개된 소식만 조회, 쓰기는 운영자만
+create policy posts_public_read on posts
+  for select to anon using (status = 'published');
+create policy posts_member_read on posts
+  for select to authenticated using (status = 'published' or (select private.is_admin()));
+create policy posts_admin_insert on posts
+  for insert to authenticated with check ((select private.is_admin()));
+create policy posts_admin_update on posts
+  for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy posts_admin_delete on posts
   for delete to authenticated using ((select private.is_admin()));
 
 create policy admins_self_read on admins

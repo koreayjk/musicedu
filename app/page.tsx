@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PostItem } from "@/components/news-list";
 import { TutorCard } from "@/components/tutor-bits";
 import { FIELDS } from "@/lib/fields";
 import { FIELD_PHOTOS } from "@/lib/photos";
+import { getPosts } from "@/lib/news";
 import { getFeaturedTutors } from "@/lib/tutors";
 import hero from "@/public/photos/hero.jpg";
 
@@ -16,7 +18,8 @@ const STEPS = [
 export const revalidate = 60;
 
 export default async function Home() {
-  const featured = await getFeaturedTutors();
+  const [featured, posts] = await Promise.all([getFeaturedTutors(), getPosts()]);
+  const news = posts.slice(0, 3).map(({ body: _, ...rest }) => rest);
   return (
     <>
       <section className="on-dark relative mx-[calc(50%-50vw)] -mt-8 overflow-hidden bg-[#060606] text-white sm:-mt-12">
@@ -88,6 +91,18 @@ export default async function Home() {
           ))}
         </ol>
       </section>
+
+      {news.length > 0 && (
+        <section className="mt-16 sm:mt-24">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">입시와 학교 소식</h2>
+            <Link href="/news" className="py-2 font-medium text-ink underline underline-offset-4">전체 보기</Link>
+          </div>
+          <ul className="mt-4 grid gap-x-10 border-t border-ink md:grid-cols-3">
+            {news.map((p) => <li key={p.id}><PostItem post={p} heading="h3" /></li>)}
+          </ul>
+        </section>
+      )}
     </>
   );
 }
