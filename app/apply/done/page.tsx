@@ -25,6 +25,9 @@ export default async function DonePage({ searchParams }: {
           : "신청 내용을 확인한 뒤 적어 주신 연락처로 연락드립니다. 급한 문의는 아래 카카오톡 상담을 이용해 주세요."}
       </p>
       <Link href="/tutors" className="mt-6 inline-block py-2 font-semibold text-ink underline underline-offset-4">튜터 더 둘러보기</Link>
+      {DEMO_MODE && !isTutor && (
+        <p><Link href="/lessons" className="inline-block py-2 font-semibold underline underline-offset-4">결제 후 보게 될 내 레슨 예시</Link></p>
+      )}
     </div>
   );
 }

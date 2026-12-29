@@ -30,7 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         {DEMO_MODE && (
           <p className="bg-sample-soft px-5 py-2 text-center text-[13px] font-medium text-sample">
-            시연용 화면입니다. 튜터는 모두 가상 인물{SUBMISSIONS === "simulate" ? "이며 신청 내용은 저장되지 않습니다." : "입니다."}
+            시연용 화면입니다. 튜터는 모두 가상 인물{SUBMISSIONS === "simulate" ? "이며 신청 내용은 저장되지 않습니다." : "입니다."}{" "}
+            <Link href="/lessons" className="font-bold underline underline-offset-2">내 레슨 예시</Link>
           </p>
         )}
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:py-12">{children}</main>
