@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PhotoHeader } from "@/components/photo-header";
 import practiceRoom from "@/public/photos/practice-room.jpg";
 
 export const metadata: Metadata = { title: "서비스 소개" };
@@ -29,11 +29,12 @@ const FAQ = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-4xl font-bold tracking-tight">서비스 소개</h1>
-      <p className="mt-4 text-lg leading-relaxed">
-        뮤직에듀는 버클리음대를 졸업한 한국인 음악인과 1:1 온라인 레슨을 받고 싶은 학생을 연결합니다.
-      </p>
-      <Image src={practiceRoom} alt="" sizes="(min-width: 672px) 672px, 100vw" className="mt-8 aspect-4/3 w-full rounded-xs object-cover" />
+      <PhotoHeader photo={practiceRoom} width="max-w-[44.5rem]">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">서비스 소개</h1>
+        <p className="mt-3 text-lg leading-relaxed">
+          뮤직에듀는 버클리음대를 졸업한 한국인 음악인과 1:1 온라인 레슨을 받고 싶은 학생을 연결합니다.
+        </p>
+      </PhotoHeader>
       <Steps title="레슨은 이렇게 연결됩니다" items={STEPS} />
       <Steps title="튜터는 이렇게 확인합니다" items={CHECKS} />
       <section className="mt-12">
