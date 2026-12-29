@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Avatar, formatWon, SampleBadge } from "@/components/tutor-bits";
+import { Avatar, formatWon, SampleBadge, VerifiedBadge } from "@/components/tutor-bits";
 import { fieldOfMajor } from "@/lib/fields";
 import { getTutor } from "@/lib/tutors";
 
@@ -38,6 +38,7 @@ export default async function TutorPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-x-2.5">
             <h1 className="text-4xl font-bold tracking-tight">{tutor.name}</h1>
             {tutor.is_sample && <SampleBadge />}
+            {tutor.diploma_verified && <VerifiedBadge />}
           </div>
           <p className="mt-1 text-lg font-medium text-ink">{tutor.specialty}</p>
           <p className="text-sm text-muted">{fieldOfMajor(tutor.major)?.label}</p>

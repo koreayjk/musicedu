@@ -21,6 +21,11 @@ export function SampleBadge() {
   );
 }
 
+/** Shown only after an operator has checked the diploma; never on samples. */
+export function VerifiedBadge() {
+  return <span className="rounded bg-ink px-1.5 py-0.5 text-xs font-bold text-white">졸업 확인</span>;
+}
+
 export function TutorCard({ tutor, heading: H = "h2" }: { tutor: Tutor; heading?: "h2" | "h3" }) {
   return (
     <article className="group relative flex h-full gap-4 border-b border-line py-6 sm:gap-5 sm:py-7">
@@ -33,15 +38,17 @@ export function TutorCard({ tutor, heading: H = "h2" }: { tutor: Tutor; heading?
             </Link>
           </H>
           {tutor.is_sample && <SampleBadge />}
+          {tutor.diploma_verified && <VerifiedBadge />}
         </div>
         <p className="font-medium">{tutor.specialty}</p>
+        <p className="text-sm text-muted">버클리음대 {tutor.graduation_year}년 졸업</p>
         <p className="mt-2 mb-4 leading-relaxed text-muted">{tutor.bio}</p>
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="font-bold tabular-nums">
             {formatWon(tutor.hourly_rate_krw)}
             <span className="text-sm font-normal text-muted"> / 시간</span>
           </p>
-          <p className="text-sm text-muted">버클리음대 {tutor.graduation_year}년 졸업</p>
+          {tutor.trial_lesson && <p className="text-sm font-medium">체험 {tutor.trial_minutes}분</p>}
         </div>
       </div>
     </article>

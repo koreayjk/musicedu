@@ -31,12 +31,12 @@ export default async function ApplyPage({ searchParams }: {
           <Link href="/tutors" className="shrink-0 py-2 font-medium text-ink underline underline-offset-4">변경</Link>
         </div>
       ) : (
-        <p className="panel mt-6">
-          선생님을 정하지 않아도 신청할 수 있습니다. 직접 고르려면{" "}
+        <p className="panel mt-6 leading-relaxed">
+          분야와 목표를 적어 주시면 맞는 선생님을 추천해 드립니다. 직접 고르려면{" "}
           <Link href="/tutors" className="font-semibold text-ink underline underline-offset-4">튜터 찾기</Link>에서 선택해 주세요.
         </p>
       )}
-      <ApplyForm tutorId={tutor?.id} fieldId={tutor && fieldOfMajor(tutor.major)?.id} retention={PRIVACY_RETENTION} />
+      <ApplyForm tutorId={tutor?.id} fieldId={tutor && fieldOfMajor(tutor.major)?.id} trialMinutes={tutor?.trial_minutes} offerTrial={!tutor || tutor.trial_lesson} retention={PRIVACY_RETENTION} />
     </div>
   );
 }

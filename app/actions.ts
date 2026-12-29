@@ -44,6 +44,8 @@ export async function submitLessonRequest(_: FormState, data: FormData): Promise
     guardian_name: isMinor ? text(data, "guardian_name") : null,
     field: text(data, "field"),
     goal: orNull(data, "goal"),
+    experience: orNull(data, "experience"),
+    trial_requested: data.get("trial_requested") === "on",
     preferred_time: orNull(data, "preferred_time"),
     message: orNull(data, "message"),
     privacy_agreed: true,

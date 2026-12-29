@@ -18,6 +18,8 @@ test("lesson request: consent is required, and a guardian when a minor", () => {
   assert.ok(validateLessonRequest(form({ ...lesson, privacy_agreed: "" })).privacy_agreed);
   assert.ok(validateLessonRequest(form({ ...lesson, is_minor: "on", guardian_name: " " })).guardian_name);
   assert.deepEqual(validateLessonRequest(form({ ...lesson, is_minor: "on", guardian_name: "보호자" })), {});
+  assert.deepEqual(validateLessonRequest(form({ ...lesson, experience: "1to3" })), {});
+  assert.ok(validateLessonRequest(form({ ...lesson, experience: "zzz" })).experience);
   assert.ok(validateLessonRequest(form({ ...lesson, student_name: "가".repeat(51) })).student_name);
 });
 

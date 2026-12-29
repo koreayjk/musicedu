@@ -11,6 +11,12 @@ import production from "@/public/photos/production.jpg";
 import scoring from "@/public/photos/scoring.jpg";
 import songwriting from "@/public/photos/songwriting.jpg";
 
+const STEPS = [
+  ["신청서 쓰기", "분야와 목표, 배운 기간을 적습니다. 선생님은 직접 골라도 되고, 추천을 받아도 됩니다."],
+  ["상담하고 연결", "운영자가 내용을 확인하고 연락드린 뒤, 목표와 일정이 맞는 선생님을 연결합니다."],
+  ["온라인 레슨 시작", "체험 레슨이 가능한 선생님이라면 먼저 만나 보고 정할 수 있습니다."],
+];
+
 const PHOTOS: Record<FieldId, StaticImageData> = { performance, songwriting, scoring, production, engineering, career };
 
 // Pick up tutor changes within a minute, without a new deployment.
@@ -29,6 +35,7 @@ export default async function Home() {
             분야와 목표를 알려 주시면 맞는 선생님을 연결해 드립니다. 레슨은 온라인으로 진행합니다.
           </p>
           <Link href="/apply" className="btn btn-primary mt-8 w-full sm:w-auto sm:self-start sm:px-12">레슨 신청</Link>
+          <Link href="/tutors" className="mt-2 self-center py-2.5 font-medium underline underline-offset-4 sm:self-start">선생님 직접 고르기</Link>
         </div>
         {/* Below the text on a phone, behind it on wider screens. */}
         <Image
@@ -72,6 +79,21 @@ export default async function Home() {
           </ul>
         </section>
       )}
+
+      <section className="mt-16 sm:mt-24">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">신청부터 첫 레슨까지</h2>
+        <ol className="mt-6 grid gap-7 md:grid-cols-3 md:gap-10">
+          {STEPS.map(([name, text], i) => (
+            <li key={name} className="flex gap-4 md:block">
+              <span aria-hidden className="w-6 shrink-0 text-2xl font-bold text-brand tabular-nums">{i + 1}</span>
+              <div>
+                <h3 className="text-xl font-bold md:mt-2">{name}</h3>
+                <p className="mt-1.5 leading-relaxed text-muted">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
     </>
   );
 }

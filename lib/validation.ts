@@ -1,5 +1,13 @@
 import { FIELDS, MAJORS } from "./fields.ts";
 
+/** How long the student has been learning; ids match the check in schema.sql. */
+export const EXPERIENCE = [
+  { id: "none", label: "처음 배워요" },
+  { id: "under1", label: "1년 미만" },
+  { id: "1to3", label: "1~3년" },
+  { id: "over3", label: "3년 이상" },
+];
+
 export type FormState = { errors: Record<string, string>; message?: string };
 
 export const PROOF_MAX_BYTES = 10 * 1024 * 1024;
@@ -28,6 +36,9 @@ export function validateLessonRequest(d: FormData) {
   if (!text(d, "student_name")) errors.student_name = "이름을 적어 주세요.";
   if (!text(d, "contact")) errors.contact = "전화번호나 카카오톡 ID를 적어 주세요.";
   if (!FIELDS.some((f) => f.id === text(d, "field"))) errors.field = "희망 분야를 골라 주세요.";
+  const experience = text(d, "experience");
+  if (experience && !EXPERIENCE.some((e) => e.id === experience))
+    errors.experience = "배운 기간을 다시 골라 주세요.";
   if (d.get("is_minor") === "on" && !text(d, "guardian_name"))
     errors.guardian_name = "미성년 학생은 보호자 이름이 필요합니다.";
   if (d.get("privacy_agreed") !== "on")

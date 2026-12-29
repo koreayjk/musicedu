@@ -47,6 +47,8 @@ create table lesson_requests (
   guardian_name text check (length(guardian_name) <= 50),
   field text check (length(field) <= 50),                    -- 희망 분야
   goal text check (length(goal) <= 200),                     -- 목표 (입시, 취미 등)
+  experience text check (experience in ('none','under1','1to3','over3')), -- 배운 기간
+  trial_requested boolean not null default false,            -- 체험 레슨 희망
   preferred_time text check (length(preferred_time) <= 200),
   message text check (length(message) <= 1000),
   privacy_agreed boolean not null check (privacy_agreed),
@@ -119,7 +121,7 @@ alter table admins enable row level security;
 revoke all on tutors, lesson_requests, tutor_applications, admins from anon, authenticated;
 grant select on tutors to anon, authenticated;
 grant insert, update, delete on tutors to authenticated;
-grant insert (tutor_id, student_name, contact, is_minor, guardian_name, field, goal, preferred_time, message, privacy_agreed)
+grant insert (tutor_id, student_name, contact, is_minor, guardian_name, field, goal, experience, trial_requested, preferred_time, message, privacy_agreed)
   on lesson_requests to anon, authenticated;
 grant select, update, delete on lesson_requests to authenticated;
 grant insert (name, email, phone, major, graduation_year, specialty, career, bio, proof_file_path, privacy_agreed)
