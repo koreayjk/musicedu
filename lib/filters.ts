@@ -4,8 +4,6 @@ import type { Tutor } from "./types.ts";
 export type Filters = {
   q: string;
   field: string;
-  region: string;
-  mode: string;
   target: string;
   price: string;
 };
@@ -13,13 +11,9 @@ export type Filters = {
 export const EMPTY_FILTERS: Filters = {
   q: "",
   field: "",
-  region: "",
-  mode: "",
   target: "",
   price: "",
 };
-
-export const MODES = ["대면", "온라인"];
 
 // The profiles use many specific labels; group them into choices a student recognises.
 export const TARGET_GROUPS: Record<string, string[]> = {
@@ -46,10 +40,6 @@ export const PRICE_BANDS = [
   { id: "high", label: "10만 원 이상", min: 100000, max: Infinity },
 ];
 
-export function regionOf(location: string) {
-  return location.startsWith("온라인") ? "해외 거주" : location.split(" ")[0];
-}
-
 const normalize = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, "");
 
 export function filterTutors(tutors: Tutor[], f: Filters): Tutor[] {
@@ -59,8 +49,6 @@ export function filterTutors(tutors: Tutor[], f: Filters): Tutor[] {
   return tutors.filter((t) => {
     const field = fieldOfMajor(t.major);
     if (f.field && field?.id !== f.field) return false;
-    if (f.region && regionOf(t.location) !== f.region) return false;
-    if (f.mode && !t.lesson_mode.includes(f.mode)) return false;
     if (f.target && !t.target_students.some((s) => TARGET_GROUPS[f.target]?.includes(s)))
       return false;
     if (band && !(t.hourly_rate_krw >= band.min && t.hourly_rate_krw < band.max)) return false;
@@ -68,7 +56,7 @@ export function filterTutors(tutors: Tutor[], f: Filters): Tutor[] {
 
     // Join with a separator so a word cannot match across two values.
     const haystack = [
-      t.name, t.name_en ?? "", t.major, t.specialty, t.location, t.bio, field?.label ?? "",
+      t.name, t.name_en ?? "", t.major, t.specialty, t.bio, field?.label ?? "",
       ...t.subjects, ...t.tags, ...t.career, ...t.target_students,
     ].map(normalize).join("|");
     return words.every((w) => haystack.includes(w));

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Avatar, formatWon, placeAndMode, SampleBadge } from "@/components/tutor-bits";
+import { Avatar, formatWon, SampleBadge } from "@/components/tutor-bits";
 import { fieldOfMajor } from "@/lib/fields";
 import { getTutor } from "@/lib/tutors";
 
@@ -23,7 +23,7 @@ export default async function TutorPage({ params }: Props) {
   const facts: [string, string][] = [
     ["시간당 수업료", formatWon(tutor.hourly_rate_krw)],
     ["체험 레슨", tutor.trial_lesson ? `${tutor.trial_minutes}분 가능` : "없음"],
-    ["지역·방식", placeAndMode(tutor)],
+    ["수업 방식", "온라인"],
     ["대상", tutor.target_students.join(", ")],
     ["언어", tutor.languages.join(", ")],
   ];
@@ -36,7 +36,7 @@ export default async function TutorPage({ params }: Props) {
         <Avatar tutor={tutor} large />
         <div>
           <div className="flex flex-wrap items-center gap-x-2.5">
-            <h1 className="text-4xl font-extrabold tracking-tight">{tutor.name}</h1>
+            <h1 className="text-4xl font-bold tracking-tight">{tutor.name}</h1>
             {tutor.is_sample && <SampleBadge />}
           </div>
           <p className="mt-1 text-lg font-medium text-ink">{tutor.specialty}</p>
@@ -46,7 +46,7 @@ export default async function TutorPage({ params }: Props) {
 
       <p className="mt-6 text-lg leading-relaxed">{tutor.bio}</p>
 
-      <dl className="panel mt-6 divide-y divide-line py-1! sm:py-2!">
+      <dl className="mt-8 divide-y divide-line border-y border-t-ink border-b-line">
         {facts.map(([k, v]) => (
           <div key={k} className="flex gap-4 py-3.5">
             <dt className="w-24 shrink-0 text-muted">{k}</dt>
@@ -83,7 +83,7 @@ export default async function TutorPage({ params }: Props) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-9">
+    <section className="mt-10">
       <h2 className="mb-3 text-xl font-bold">{title}</h2>
       {children}
     </section>

@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "뮤직에듀 | 1:1 음악 레슨", template: "%s | 뮤직에듀" },
-  description: "버클리음대를 졸업한 한국인 음악인에게 받는 1:1 레슨. 분야와 지역으로 선생님을 찾아 신청하세요.",
+  description: "버클리음대를 졸업한 한국인 음악인에게 받는 1:1 온라인 레슨. 분야와 목표에 맞는 선생님을 찾아 신청하세요.",
   // Fictional tutors must not end up in search results.
   robots: DEMO_MODE ? { index: false, follow: false } : undefined,
 };
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:p-3">본문으로 건너뛰기</a>
         <header className="on-dark sticky top-0 z-20 bg-ink text-white">
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
-            <Link href="/" className="py-2 text-lg font-extrabold tracking-tight">뮤직에듀</Link>
+            <Link href="/" className="py-2 text-lg font-bold tracking-tight">뮤직에듀</Link>
             <nav aria-label="주 메뉴" className="-mr-3 flex text-[15px] font-medium">
               <Link href="/tutors" className="px-3 py-3 underline-offset-8 hover:underline">튜터 찾기</Link>
               <Link href="/about" className="px-3 py-3 underline-offset-8 hover:underline">서비스 소개</Link>

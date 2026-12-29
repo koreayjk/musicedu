@@ -16,7 +16,7 @@ export default async function ApplyPage({ searchParams }: {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-4xl font-extrabold tracking-tight">레슨 신청</h1>
+      <h1 className="text-4xl font-bold tracking-tight">레슨 신청</h1>
       <p className="mt-3 text-muted">신청서를 확인한 뒤 적어 주신 연락처로 연락드립니다.</p>
 
       {tutor ? (

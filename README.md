@@ -26,3 +26,7 @@ npm run build
 - Vercel 미리보기는 고객 시연용이라 완료 화면까지 넘어가지만 저장하거나 업로드하지 않습니다.
 - 배포된 사이트는 `ACCEPT_SUBMISSIONS=true`와 `PRIVACY_RETENTION`(개인정보 보유 기간)을 모두 설정해야 접수합니다.
 - 졸업 증빙은 비공개 `proofs` 버킷에 저장되며 `admins`에 등록된 운영자만 볼 수 있습니다.
+
+## 사진
+
+`public/photos`의 흑백 사진은 모두 AI로 만든 이미지입니다. 실제 장소나 튜터를 찍은 사진이 아니며, 사람은 넣지 않았습니다.

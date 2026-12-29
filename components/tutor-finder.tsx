@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { FIELDS } from "@/lib/fields";
 import {
   EMPTY_FILTERS, filterTutors, filtersFromParams, filtersToQuery,
-  MODES, PRICE_BANDS, regionOf, TARGET_GROUPS, type Filters,
+  PRICE_BANDS, TARGET_GROUPS, type Filters,
 } from "@/lib/filters";
 import type { Tutor } from "@/lib/types";
 import { TutorCard } from "./tutor-bits";
@@ -32,7 +32,6 @@ export function TutorFinder({ tutors }: { tutors: Tutor[] }) {
 
   const results = filterTutors(tutors, filters);
   const active = filtersToQuery(filters) !== "";
-  const regions = [...new Set(tutors.map((t) => regionOf(t.location)))];
 
   return (
     <>
@@ -48,22 +47,20 @@ export function TutorFinder({ tutors }: { tutors: Tutor[] }) {
             <button
               key={f.id} type="button" aria-pressed={filters.field === f.id}
               onClick={() => set("field", f.id)}
-              className="min-h-11 rounded-full border border-[#767676] bg-white px-4 text-[15px] font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+              className="min-h-11 rounded-xs bg-soft px-4 text-[15px] font-medium transition-colors hover:bg-line aria-pressed:bg-ink aria-pressed:text-white"
             >
               {f.label}
             </button>
           ))}
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
-          <Pick label="지역" value={filters.region} onChange={(v) => set("region", v)} options={regions.map((r) => [r, r])} />
-          <Pick label="수업 방식" value={filters.mode} onChange={(v) => set("mode", v)} options={MODES.map((m) => [m, `${m} 가능`])} />
+        <div className="mt-4 grid max-w-xl grid-cols-2 gap-2">
           <Pick label="대상" value={filters.target} onChange={(v) => set("target", v)} options={Object.keys(TARGET_GROUPS).map((t) => [t, t])} />
           <Pick label="시간당 가격" value={filters.price} onChange={(v) => set("price", v)} options={PRICE_BANDS.map((b) => [b.id, b.label])} />
         </div>
       </div>
 
       <div className="mt-6 flex min-h-11 items-center justify-between">
-        <p role="status" className="font-semibold">튜터 {results.length}명</p>
+        <p role="status" className="font-semibold tabular-nums">튜터 {results.length}명</p>
         {active && (
           <button type="button" onClick={() => update(EMPTY_FILTERS)} className="min-h-11 px-2 text-[15px] font-medium text-ink underline underline-offset-4">
             조건 지우기
@@ -72,7 +69,7 @@ export function TutorFinder({ tutors }: { tutors: Tutor[] }) {
       </div>
 
       {results.length > 0 ? (
-        <ul className="mt-2 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-2 grid gap-x-10 border-t border-ink md:grid-cols-2">
           {results.map((t) => <li key={t.id}><TutorCard tutor={t} /></li>)}
         </ul>
       ) : (
@@ -81,7 +78,7 @@ export function TutorFinder({ tutors }: { tutors: Tutor[] }) {
             {active ? "조건에 맞는 튜터가 없습니다." : "등록된 튜터가 아직 없습니다."}
           </p>
           <p className="mt-1 text-muted">
-            {active ? "지역이나 가격 조건을 하나씩 풀어 보세요." : "튜터 등록이 끝나면 이곳에 표시됩니다."}
+            {active ? "대상이나 가격 조건을 하나씩 풀어 보세요." : "튜터 등록이 끝나면 이곳에 표시됩니다."}
           </p>
         </div>
       )}

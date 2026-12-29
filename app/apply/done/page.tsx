@@ -10,7 +10,7 @@ export default async function DonePage({ searchParams }: {
   const isTutor = (await searchParams).type === "tutor";
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-4xl font-extrabold tracking-tight">
+      <h1 className="text-4xl font-bold tracking-tight">
         {isTutor ? "지원서를 보냈습니다" : "레슨을 신청했습니다"}
       </h1>
       {DEMO_MODE && (

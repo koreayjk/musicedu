@@ -28,23 +28,20 @@ test("fields and price bands each split the list with no gap or overlap", () => 
   assert.equal(sum(PRICE_BANDS.map((b) => run({ price: b.id }).length)), tutors.length);
 });
 
-test("a hybrid tutor matches both lesson modes", () => {
-  const hybrid = tutors.filter((t) => t.lesson_mode === "대면+온라인").length;
-  const only = (m: string) => tutors.filter((t) => t.lesson_mode === m).length;
-  assert.equal(run({ mode: "대면" }).length, hybrid + only("대면"));
-  assert.equal(run({ mode: "온라인" }).length, hybrid + only("온라인"));
+test("old links with region or mode still open the full list", () => {
+  assert.deepEqual(filtersFromParams(new URLSearchParams("region=서울&mode=대면")), EMPTY_FILTERS);
 });
 
 test("search ignores case and spacing and requires every word", () => {
   assert.deepEqual(run({ q: "SEOYUN" }).map((t) => t.name), ["김서윤"]);
   assert.deepEqual(run({ q: "재즈피아노" }).map((t) => t.name), ["이하은"]);
-  assert.ok(run({ q: "마포 믹싱" }).some((t) => t.name === "조성훈"));
-  assert.equal(run({ q: "마포 없는단어" }).length, 0);
+  assert.ok(run({ q: "성훈 믹싱" }).some((t) => t.name === "조성훈"));
+  assert.equal(run({ q: "믹싱 없는단어" }).length, 0);
   assert.equal(run({ q: "   " }).length, tutors.length);
 });
 
 test("filters combine, and survive a round trip through the URL", () => {
-  assert.deepEqual(run({ field: "performance", region: "광주" }).map((t) => t.name), ["고은채"]);
+  assert.deepEqual(run({ field: "performance", q: "은채" }).map((t) => t.name), ["고은채"]);
   const f = { ...EMPTY_FILTERS, q: "A&R 진로", target: "초·중·고 학생" };
   assert.deepEqual(filtersFromParams(new URLSearchParams(filtersToQuery(f))), f);
 });
