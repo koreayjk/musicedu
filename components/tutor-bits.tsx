@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { initials } from "@/lib/initials";
+import { sampleRating } from "@/lib/sample-reviews";
 import type { Tutor } from "@/lib/types";
+import { RatingLine } from "./reviews";
 
 export const formatWon = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
@@ -27,6 +29,7 @@ export function VerifiedBadge() {
 }
 
 export function TutorCard({ tutor, heading: H = "h2" }: { tutor: Tutor; heading?: "h2" | "h3" }) {
+  const rating = sampleRating(tutor);
   return (
     <article className="group relative flex h-full gap-4 border-b border-line py-6 sm:gap-5 sm:py-7">
       <Avatar tutor={tutor} />
@@ -42,6 +45,7 @@ export function TutorCard({ tutor, heading: H = "h2" }: { tutor: Tutor; heading?
         </div>
         <p className="font-medium">{tutor.specialty}</p>
         <p className="text-sm text-muted">버클리음대 {tutor.graduation_year}년 졸업</p>
+        {rating && <p className="mt-1 text-sm text-muted"><RatingLine rating={rating} /></p>}
         <p className="mt-2 mb-4 leading-relaxed text-muted">{tutor.bio}</p>
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="font-bold tabular-nums">

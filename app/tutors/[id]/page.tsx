@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
+import { RatingLine, Reviews } from "@/components/reviews";
 import { Avatar, formatWon, SampleBadge, VerifiedBadge } from "@/components/tutor-bits";
 import { Works } from "@/components/works";
 import { fieldOfMajor } from "@/lib/fields";
 import { FIELD_PHOTOS } from "@/lib/photos";
+import { sampleRating } from "@/lib/sample-reviews";
 import { getTutor } from "@/lib/tutors";
 
 type Props = { params: Promise<{ id: string }> };
@@ -23,6 +25,7 @@ export default async function TutorPage({ params }: Props) {
   const tutor = await getTutor((await params).id);
   if (!tutor) notFound();
 
+  const rating = sampleRating(tutor);
   const field = fieldOfMajor(tutor.major);
   const facts: [string, string][] = [
     ["시간당 수업료", formatWon(tutor.hourly_rate_krw)],
@@ -44,6 +47,11 @@ export default async function TutorPage({ params }: Props) {
               {tutor.diploma_verified && <VerifiedBadge />}
             </p>
             <p className="text-sm text-muted">{field?.label}</p>
+            {rating && (
+              <p className="text-sm text-muted">
+                <a href="#reviews" className="inline-block py-1 underline-offset-4 hover:underline"><RatingLine rating={rating} /></a>
+              </p>
+            )}
           </div>
         </div>
       </PageHeader>
@@ -62,6 +70,7 @@ export default async function TutorPage({ params }: Props) {
 
       <div>
       <Works tutor={tutor} photo={field && FIELD_PHOTOS[field.id]} />
+      <Reviews tutor={tutor} />
 
       <Section title="수업 과목">
         <ul className="flex flex-wrap gap-2">
