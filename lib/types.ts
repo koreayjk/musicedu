@@ -1,3 +1,5 @@
+import type { Work } from "./works";
+
 export type LessonMode = "대면" | "온라인" | "대면+온라인";
 
 /** Public view of an approved row in the tutors table (see supabase/schema.sql). */
@@ -21,4 +23,5 @@ export type Tutor = {
   tags: string[];
   languages: string[];
   diploma_verified: boolean;
+  works: Work[];
 };

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar, formatWon, SampleBadge, VerifiedBadge } from "@/components/tutor-bits";
+import { Works } from "@/components/works";
 import { fieldOfMajor } from "@/lib/fields";
+import { FIELD_PHOTOS } from "@/lib/photos";
 import { getTutor } from "@/lib/tutors";
 
 type Props = { params: Promise<{ id: string }> };
@@ -20,6 +22,7 @@ export default async function TutorPage({ params }: Props) {
   const tutor = await getTutor((await params).id);
   if (!tutor) notFound();
 
+  const field = fieldOfMajor(tutor.major);
   const facts: [string, string][] = [
     ["시간당 수업료", formatWon(tutor.hourly_rate_krw)],
     ["체험 레슨", tutor.trial_lesson ? `${tutor.trial_minutes}분 가능` : "없음"],
@@ -41,7 +44,7 @@ export default async function TutorPage({ params }: Props) {
             {tutor.diploma_verified && <VerifiedBadge />}
           </div>
           <p className="mt-1 text-lg font-medium text-ink">{tutor.specialty}</p>
-          <p className="text-sm text-muted">{fieldOfMajor(tutor.major)?.label}</p>
+          <p className="text-sm text-muted">{field?.label}</p>
         </div>
       </div>
 
@@ -55,6 +58,8 @@ export default async function TutorPage({ params }: Props) {
           </div>
         ))}
       </dl>
+
+      <Works tutor={tutor} photo={field && FIELD_PHOTOS[field.id]} />
 
       <Section title="수업 과목">
         <ul className="flex flex-wrap gap-2">

@@ -6,7 +6,7 @@ import { SUBMISSIONS } from "@/lib/env";
 import { supabase } from "@/lib/supabase";
 import { getTutor } from "@/lib/tutors";
 import {
-  PROOF_EXTENSIONS, text, validateLessonRequest, validateProof, validateTutorApplication,
+  PROOF_EXTENSIONS, readWorks, text, validateLessonRequest, validateProof, validateTutorApplication,
   type FormState,
 } from "@/lib/validation";
 
@@ -91,6 +91,7 @@ export async function submitTutorApplication(_: FormState, data: FormData): Prom
     specialty: text(data, "specialty"),
     career: orNull(data, "career"),
     bio: orNull(data, "bio"),
+    works: readWorks(data).map(({ title, role, url }) => ({ title, role, url })),
     proof_file_path: orNull(data, "proof_path"),
     privacy_agreed: true,
   });

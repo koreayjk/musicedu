@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { createProofUpload, submitTutorApplication } from "@/app/actions";
 import { FIELDS } from "@/lib/fields";
 import { validateProof, validateTutorApplication, type FormState } from "@/lib/validation";
+import { MAX_WORKS } from "@/lib/works";
 import { Consent, Field, SubmitRow, useServerForm } from "./form-bits";
 
 export function JoinForm({ retention }: { retention?: string }) {
@@ -37,6 +38,7 @@ export function JoinForm({ retention }: { retention?: string }) {
 
   const { state, pending, formProps } = useServerForm(submitTutorApplication, prepare);
   const { errors } = state;
+  const [workRows, setWorkRows] = useState(1);
   return (
     <form {...formProps} className="mt-7 space-y-6">
       <Field name="name" label="이름" required errors={errors}>
@@ -72,11 +74,35 @@ export function JoinForm({ retention }: { retention?: string }) {
       <Field name="bio" label="소개" errors={errors}>
         {(p) => <textarea {...p} rows={3} />}
       </Field>
+      <fieldset>
+        <legend className="font-semibold">작업물<span className="font-normal text-muted"> (선택)</span></legend>
+        <p className="mt-1.5 text-sm text-muted">
+          실력을 보여 줄 연주 영상, 발매곡, 참여작의 유튜브·사운드클라우드·스포티파이 주소를 넣어 주세요. 승인되면 소개 페이지에서 바로 재생됩니다. 공개할 권리가 있는 작업물만 등록해 주세요.
+        </p>
+        {Array.from({ length: workRows }, (_, i) => (
+          <div key={i} role="group" aria-label={`작업물 ${i + 1}`} className="mt-4 space-y-4 border-t border-line pt-4">
+            <Field name={`work_url_${i}`} label="주소" required errors={errors}>
+              {(p) => <input {...p} type="url" inputMode="url" placeholder="https://" aria-required={false} />}
+            </Field>
+            <Field name={`work_title_${i}`} label="제목" required errors={errors}>
+              {(p) => <input {...p} aria-required={false} />}
+            </Field>
+            <Field name={`work_role_${i}`} label="맡은 역할" errors={errors}>
+              {(p) => <input {...p} placeholder="예: 작곡, 기타 연주" />}
+            </Field>
+          </div>
+        ))}
+        {workRows < MAX_WORKS && (
+          <button type="button" onClick={() => setWorkRows(workRows + 1)} className="btn mt-4 w-full bg-soft hover:bg-line">
+            작업물 하나 더 추가
+          </button>
+        )}
+      </fieldset>
       <Field name="proof" label="졸업 증빙" required errors={errors} hint="졸업장 또는 성적증명서 사본. PDF, JPG, PNG, 10MB 이하">
         {(p) => <input {...p} type="file" accept=".pdf,.jpg,.jpeg,.png" />}
       </Field>
       <Consent
-        items="이름, 이메일, 전화번호, 전공과 졸업연도, 경력, 졸업 증빙 서류"
+        items="이름, 이메일, 전화번호, 전공과 졸업연도, 경력, 작업물 주소, 졸업 증빙 서류"
         purpose="졸업 여부 확인과 튜터 등록. 증빙 서류는 운영자만 봅니다."
         retention={retention}
         error={errors.privacy_agreed}

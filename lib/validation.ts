@@ -1,4 +1,5 @@
 import { FIELDS, MAJORS } from "./fields.ts";
+import { MAX_WORKS, playerFor, type Work } from "./works.ts";
 
 /** How long the student has been learning; ids match the check in schema.sql. */
 export const EXPERIENCE = [
@@ -21,6 +22,16 @@ export const text = (d: FormData, key: string) => {
   const v = d.get(key);
   return typeof v === "string" ? v.trim() : "";
 };
+
+/** Reads the numbered work rows of the tutor form, skipping rows left empty. */
+export function readWorks(d: FormData): (Work & { row: number })[] {
+  return Array.from({ length: MAX_WORKS }, (_, row) => ({
+    row,
+    title: text(d, `work_title_${row}`),
+    role: text(d, `work_role_${row}`),
+    url: text(d, `work_url_${row}`),
+  })).filter((w) => w.title || w.role || w.url);
+}
 
 function checkLengths(d: FormData, limits: Record<string, number>) {
   const errors: Record<string, string> = {};
@@ -58,6 +69,14 @@ export function validateTutorApplication(d: FormData, thisYear = new Date().getF
   if (!/^\d{4}$/.test(year) || +year < 1950 || +year > thisYear)
     errors.graduation_year = "졸업연도 네 자리를 적어 주세요. (예: 2019)";
   if (!text(d, "specialty")) errors.specialty = "가르칠 분야를 적어 주세요.";
+  for (const w of readWorks(d)) {
+    if (!playerFor(w.url))
+      errors[`work_url_${w.row}`] = "유튜브, 사운드클라우드, 스포티파이의 영상이나 곡 주소를 넣어 주세요.";
+    else if (w.url.length > 300) errors[`work_url_${w.row}`] = "300자 이내로 적어 주세요.";
+    if (!w.title) errors[`work_title_${w.row}`] = "제목을 적어 주세요.";
+    else if (w.title.length > 100) errors[`work_title_${w.row}`] = "100자 이내로 적어 주세요.";
+    if (w.role.length > 100) errors[`work_role_${w.row}`] = "100자 이내로 적어 주세요.";
+  }
   if (d.get("privacy_agreed") !== "on")
     errors.privacy_agreed = "개인정보 수집에 동의해야 지원할 수 있습니다.";
   return errors;

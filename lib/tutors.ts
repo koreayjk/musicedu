@@ -7,7 +7,7 @@ import type { Tutor } from "./types";
 
 const COLUMNS =
   "id, is_sample, name, name_en, major, specialty, graduation_year, location, lesson_mode, subjects, " +
-  "target_students, hourly_rate_krw, trial_lesson, trial_minutes, career, bio, tags, languages, diploma_verified";
+  "target_students, hourly_rate_krw, trial_lesson, trial_minutes, career, bio, tags, languages, diploma_verified, works";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 

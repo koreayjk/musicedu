@@ -1,23 +1,16 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { TutorCard } from "@/components/tutor-bits";
-import { FIELDS, type FieldId } from "@/lib/fields";
+import { FIELDS } from "@/lib/fields";
+import { FIELD_PHOTOS } from "@/lib/photos";
 import { getFeaturedTutors } from "@/lib/tutors";
-import career from "@/public/photos/career.jpg";
-import engineering from "@/public/photos/engineering.jpg";
 import hero from "@/public/photos/hero.jpg";
-import performance from "@/public/photos/performance.jpg";
-import production from "@/public/photos/production.jpg";
-import scoring from "@/public/photos/scoring.jpg";
-import songwriting from "@/public/photos/songwriting.jpg";
 
 const STEPS = [
   ["신청서 쓰기", "분야와 목표, 배운 기간을 적습니다. 선생님은 직접 골라도 되고, 추천을 받아도 됩니다."],
   ["상담하고 연결", "운영자가 내용을 확인하고 연락드린 뒤, 목표와 일정이 맞는 선생님을 연결합니다."],
   ["온라인 레슨 시작", "체험 레슨이 가능한 선생님이라면 먼저 만나 보고 정할 수 있습니다."],
 ];
-
-const PHOTOS: Record<FieldId, StaticImageData> = { performance, songwriting, scoring, production, engineering, career };
 
 // Pick up tutor changes within a minute, without a new deployment.
 export const revalidate = 60;
@@ -54,7 +47,7 @@ export default async function Home() {
                 <Link href={`/tutors?field=${f.id}`} className="group block">
                   <span className={`relative block overflow-hidden rounded-xs bg-ink sm:h-72 ${wide ? "h-52" : "h-44"}`}>
                     <Image
-                      src={PHOTOS[f.id]} alt="" fill
+                      src={FIELD_PHOTOS[f.id]} alt="" fill
                       sizes={wide ? "(min-width: 1024px) 500px, 100vw" : "(min-width: 1024px) 400px, 60vw"}
                       className="object-cover transition-opacity duration-200 group-hover:opacity-80"
                     />

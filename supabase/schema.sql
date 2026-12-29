@@ -24,10 +24,13 @@ create table tutors (
   languages text[] not null default '{}',
   diploma_verified boolean not null default false,
   photo_url text,
+  works jsonb not null default '[]'      -- [{title, role, url}], shown on the profile
+    constraint works_is_short_list check (jsonb_typeof(works) = 'array' and jsonb_array_length(works) <= 6),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint sample_key_only_on_samples check (is_sample = (sample_key is not null)),
   constraint samples_are_never_verified check (not (is_sample and (diploma_verified or photo_url is not null))),
+  constraint samples_have_no_works check (not is_sample or works = '[]'),
   -- A public profile must have everything the tutor card and page display.
   constraint approved_profile_is_complete check (
     status <> 'approved' or (
@@ -68,6 +71,9 @@ create table tutor_applications (
   specialty text check (length(specialty) <= 50),
   career text check (length(career) <= 2000),
   bio text check (length(bio) <= 1000),
+  works jsonb not null default '[]'      -- 작업물 [{title, role, url}]
+    constraint application_works_is_short_list check (
+      jsonb_typeof(works) = 'array' and jsonb_array_length(works) <= 3 and length(works::text) <= 3000),
   proof_file_path text constraint proof_used_once unique check (length(proof_file_path) <= 300), -- "proofs" 비공개 버킷 경로
   privacy_agreed boolean not null check (privacy_agreed),
   status text not null default 'new' check (status in ('new','approved','rejected')),
@@ -124,7 +130,7 @@ grant insert, update, delete on tutors to authenticated;
 grant insert (tutor_id, student_name, contact, is_minor, guardian_name, field, goal, experience, trial_requested, preferred_time, message, privacy_agreed)
   on lesson_requests to anon, authenticated;
 grant select, update, delete on lesson_requests to authenticated;
-grant insert (name, email, phone, major, graduation_year, specialty, career, bio, proof_file_path, privacy_agreed)
+grant insert (name, email, phone, major, graduation_year, specialty, career, bio, works, proof_file_path, privacy_agreed)
   on tutor_applications to anon, authenticated;
 grant select, update, delete on tutor_applications to authenticated;
 grant select on admins to authenticated;
