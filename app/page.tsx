@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PostItem } from "@/components/news-list";
+import { PostCard } from "@/components/news-list";
 import { TutorCard } from "@/components/tutor-bits";
 import { FIELDS } from "@/lib/fields";
 import { FIELD_PHOTOS } from "@/lib/photos";
@@ -98,8 +98,8 @@ export default async function Home() {
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">입시와 학교 소식</h2>
             <Link href="/news" className="py-2 font-medium text-ink underline underline-offset-4">전체 보기</Link>
           </div>
-          <ul className="mt-4 grid gap-x-10 border-t border-ink md:grid-cols-3">
-            {news.map((p) => <li key={p.id}><PostItem post={p} heading="h3" /></li>)}
+          <ul className="mt-6 grid gap-x-5 gap-y-9 md:grid-cols-3">
+            {news.map((p) => <li key={p.id}><PostCard post={p} heading="h3" /></li>)}
           </ul>
         </section>
       )}

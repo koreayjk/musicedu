@@ -46,5 +46,19 @@
   .control {
     @apply block min-h-12 w-full rounded-xs border border-[#767676] bg-white px-3.5 py-2.5 text-base placeholder:text-[#6e6e6e] aria-invalid:border-danger;
   }
-  .panel { @apply rounded-xs border border-line bg-white p-5 sm:p-6; }
+  /* Light text over a photo: everything inside picks up the swapped colours. */
+  .night {
+    --color-paper: #0d0d0d;
+    --color-ink: #ffffff;
+    --color-muted: #d2d2d2;
+    --color-line: rgb(255 255 255 / 0.28);
+    --color-soft: rgb(255 255 255 / 0.16);
+    color: var(--color-ink);
+  }
+  /* The five lines of a music staff, used under news headings. */
+  .staff {
+    height: 33px;
+    background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 8px);
+  }
+  .panel { @apply rounded-xs border border-line bg-paper p-5 sm:p-6; }
 }

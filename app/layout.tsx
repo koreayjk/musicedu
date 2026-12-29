@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
         )}
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:py-12">{children}</main>
-        <footer className="border-t border-line">
+        <footer className="border-t border-line bg-paper shadow-[0_6rem_0_0_var(--color-paper)]">
           <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted">
             <p>뮤직에듀는 졸업생 개인과 학생을 연결하는 서비스이며, 버클리음대가 운영하거나 보증하지 않습니다.</p>
             <p className="mt-3">

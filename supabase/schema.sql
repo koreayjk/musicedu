@@ -91,6 +91,7 @@ create table posts (
   summary text not null check (length(btrim(summary)) between 1 and 200),
   body text not null check (length(btrim(body)) between 1 and 5000),
   field text check (length(field) <= 50),
+  photo text check (photo ~ '^[a-z]{1,30}$'), -- id in lib/posts.ts
   source_name text check (length(source_name) <= 100),
   source_url text check (source_url ~ '^https://' and length(source_url) <= 500),
   source_date date,                      -- 원문 발표일

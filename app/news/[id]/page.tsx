@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PhotoHeader } from "@/components/photo-header";
+import { PhotoBackdrop } from "@/components/photo-backdrop";
 import { SampleBadge } from "@/components/tutor-bits";
 import { FIELDS } from "@/lib/fields";
 import { getPost } from "@/lib/news";
-import { CATEGORY_PHOTOS } from "@/lib/photos";
-import { CATEGORIES, formatDay, toBlocks } from "@/lib/posts";
+import { POST_PHOTOS } from "@/lib/photos";
+import { CATEGORIES, formatDay, photoOf, toBlocks } from "@/lib/posts";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -24,19 +24,21 @@ export default async function PostPage({ params }: Props) {
   const field = FIELDS.find((f) => f.id === post.field);
 
   return (
-    <article className="mx-auto max-w-2xl">
-      <PhotoHeader photo={CATEGORY_PHOTOS[post.category]} width="max-w-[44.5rem]">
+    <article className="night on-dark mx-auto max-w-2xl">
+      <PhotoBackdrop photo={POST_PHOTOS[photoOf(post)]} />
+      <header className="sm:pt-10">
         <Link href="/news" className="inline-block py-2 font-medium underline underline-offset-4">소식 목록</Link>
         <p className="mt-3 flex flex-wrap items-center gap-x-2">
           <span className="font-semibold">{CATEGORIES[post.category]}</span>
           {post.school && <span>{post.school}</span>}
           {post.is_sample && <SampleBadge />}
         </p>
-        <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{post.title}</h1>
-      </PhotoHeader>
+        <h1 className="mt-2 text-4xl leading-tight font-bold tracking-tight sm:text-5xl sm:leading-tight">{post.title}</h1>
+        <div aria-hidden className="staff mt-7 opacity-50" />
+      </header>
       <p className="mt-7 text-lg leading-relaxed text-muted">{post.summary}</p>
 
-      <div className="mt-7 space-y-5 border-t border-ink pt-7 text-[17px] leading-relaxed">
+      <div className="mt-7 space-y-5 border-t border-line pt-7 text-[17px] leading-relaxed">
         {toBlocks(post.body).map((b, i) =>
           b.type === "ul" ? (
             <ul key={i} className="list-disc space-y-1.5 pl-5 marker:text-muted">{b.items.map((t, j) => <li key={j}>{t}</li>)}</ul>

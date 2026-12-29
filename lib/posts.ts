@@ -6,11 +6,21 @@ export const CATEGORIES = { admissions: "입시·유학", school: "학교 소식
 export type CategoryId = keyof typeof CATEGORIES;
 export const isCategory = (v: string): v is CategoryId => Object.hasOwn(CATEGORIES, v);
 
+/** Photo ids an operator can choose; the images are in photos.ts. */
+export const PHOTO_LABELS = {
+  audition: "오디션장", hall: "강당 객석", laptop: "온라인 오디션", metronome: "메트로놈", mics: "무대 마이크",
+  papers: "서류", suitcase: "여행 가방", trumpet: "트럼펫", vinyl: "레코드 가게", score: "악보", pads: "비트 패드",
+};
+export type PhotoId = keyof typeof PHOTO_LABELS;
+const DEFAULT_PHOTOS: Record<CategoryId, PhotoId> = { admissions: "audition", school: "hall", scene: "trumpet" };
+export const photoOf = (p: { photo: string | null; category: CategoryId }): PhotoId =>
+  p.photo && Object.hasOwn(PHOTO_LABELS, p.photo) ? (p.photo as PhotoId) : DEFAULT_PHOTOS[p.category];
+
 export const POST_STATUS = { draft: "비공개", published: "공개" };
 
 export type Post = {
   id: string; is_sample: boolean; category: CategoryId; school: string | null;
-  title: string; summary: string; body: string; field: string | null;
+  title: string; summary: string; body: string; field: string | null; photo: string | null;
   source_name: string | null; source_url: string | null;
   source_date: string | null; checked_on: string | null; published_at: string | null;
 };
@@ -41,7 +51,7 @@ export function readPost(d: FormData) {
   const orNull = (key: string) => text(d, key) || null;
   return {
     status: text(d, "status"), category: text(d, "category"), school: orNull("school"),
-    title: text(d, "title"), summary: text(d, "summary"), body: text(d, "body"), field: orNull("field"),
+    title: text(d, "title"), summary: text(d, "summary"), body: text(d, "body"), field: orNull("field"), photo: orNull("photo"),
     source_name: orNull("source_name"), source_url: orNull("source_url"),
     source_date: orNull("source_date"), checked_on: orNull("checked_on"),
   };
@@ -61,6 +71,7 @@ export function validatePost(p: ReturnType<typeof readPost>) {
   if (!Object.hasOwn(POST_STATUS, p.status)) errors.status = "공개 상태를 골라 주세요.";
   if (!isCategory(p.category)) errors.category = "분류를 골라 주세요.";
   if (p.field && !FIELDS.some((f) => f.id === p.field)) errors.field = "분야를 골라 주세요.";
+  if (p.photo && !Object.hasOwn(PHOTO_LABELS, p.photo)) errors.photo = "사진을 골라 주세요.";
   if ((p.school?.length ?? 0) > 50) errors.school = "50자 이내로 적어 주세요.";
   if ((p.source_name?.length ?? 0) > 100) errors.source_name = "100자 이내로 적어 주세요.";
   if (p.source_url && !(URL.canParse(p.source_url) && p.source_url.startsWith("https://") && p.source_url.length <= 500))

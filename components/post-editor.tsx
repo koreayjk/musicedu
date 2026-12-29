@@ -2,7 +2,7 @@
 
 import { savePost } from "@/app/admin/actions";
 import { FIELDS } from "@/lib/fields";
-import { CATEGORIES, POST_STATUS, type Post } from "@/lib/posts";
+import { CATEGORIES, PHOTO_LABELS, POST_STATUS, type Post } from "@/lib/posts";
 import { Field, useServerForm } from "./form-bits";
 
 export function PostEditor({ post }: { post?: Post & { status: string } }) {
@@ -32,6 +32,14 @@ export function PostEditor({ post }: { post?: Post & { status: string } }) {
           <select {...p} defaultValue={post?.field ?? ""}>
             <option value="">선택 안 함</option>
             {FIELDS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+          </select>
+        )}
+      </Field>
+      <Field name="photo" label="사진" errors={errors} hint="목록 카드와 글 배경에 쓰입니다. 고르지 않으면 분류에 맞는 사진이 들어갑니다.">
+        {(p) => (
+          <select {...p} defaultValue={post?.photo ?? ""}>
+            <option value="">자동</option>
+            {Object.entries(PHOTO_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         )}
       </Field>

@@ -9,7 +9,7 @@ import {
 } from "@/lib/filters";
 import { FIELD_PHOTOS } from "@/lib/photos";
 import type { Tutor } from "@/lib/types";
-import practiceRoom from "@/public/photos/practice-room.jpg";
+import corridor from "@/public/photos/corridor.jpg";
 import { PhotoHeader } from "./photo-header";
 import { TutorCard } from "./tutor-bits";
 
@@ -17,7 +17,7 @@ import { TutorCard } from "./tutor-bits";
 export function FinderHeader({ field }: { field: string }) {
   const photo = FIELDS.find((f) => f.id === field)?.id;
   return (
-    <PhotoHeader photo={photo ? FIELD_PHOTOS[photo] : practiceRoom}>
+    <PhotoHeader photo={photo ? FIELD_PHOTOS[photo] : corridor}>
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">튜터 찾기</h1>
       <p className="mt-3">모든 레슨은 온라인으로 진행합니다.</p>
     </PhotoHeader>

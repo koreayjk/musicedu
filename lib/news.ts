@@ -8,7 +8,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function publicPosts() {
   const query = supabase().from("posts")
-    .select("id, is_sample, category, school, title, summary, body, field, source_name, source_url, source_date, checked_on, published_at")
+    .select("id, is_sample, category, school, title, summary, body, field, photo, source_name, source_url, source_date, checked_on, published_at")
     .eq("status", "published");
   return DEMO_MODE ? query : query.eq("is_sample", false);
 }
