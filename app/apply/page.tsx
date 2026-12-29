@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplyForm } from "@/components/apply-form";
+import { PageHeader } from "@/components/page-header";
 import { Avatar, formatWon, SampleBadge } from "@/components/tutor-bits";
 import { PRIVACY_RETENTION } from "@/lib/env";
 import { fieldOfMajor } from "@/lib/fields";
@@ -15,10 +16,11 @@ export default async function ApplyPage({ searchParams }: {
   const tutor = typeof id === "string" ? await getTutor(id) : undefined;
 
   return (
-    <div className="mx-auto max-w-xl">
-      <h1 className="text-4xl font-bold tracking-tight">레슨 신청</h1>
-      <p className="mt-3 text-muted">신청서를 확인한 뒤 적어 주신 연락처로 연락드립니다.</p>
-
+    <div>
+      <PageHeader back={tutor ? { href: `/tutors/${tutor.id}`, label: "튜터 소개" } : { href: "/tutors", label: "튜터 목록" }} title="레슨 신청">
+        <p className="mt-3 leading-relaxed text-muted">신청서를 확인한 뒤 적어 주신 연락처로 연락드립니다.</p>
+      </PageHeader>
+      <div className="max-w-2xl">
       {tutor ? (
         <div className="panel mt-6 flex items-center gap-4">
           <Avatar tutor={tutor} />
@@ -37,6 +39,7 @@ export default async function ApplyPage({ searchParams }: {
         </p>
       )}
       <ApplyForm tutorId={tutor?.id} fieldId={tutor && fieldOfMajor(tutor.major)?.id} trialMinutes={tutor?.trial_minutes} offerTrial={!tutor || tutor.trial_lesson} retention={PRIVACY_RETENTION} />
+      </div>
     </div>
   );
 }

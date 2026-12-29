@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHeader } from "@/components/page-header";
 import { PhotoBackdrop } from "@/components/photo-backdrop";
 import { SampleBadge } from "@/components/tutor-bits";
 import { FIELDS } from "@/lib/fields";
@@ -24,18 +25,18 @@ export default async function PostPage({ params }: Props) {
   const field = FIELDS.find((f) => f.id === post.field);
 
   return (
-    <article className="mx-auto max-w-2xl">
+    <article>
       <PhotoBackdrop photo={POST_PHOTOS[photoOf(post)]} />
-      <header className="sm:pt-10">
-        <Link href="/news" className="inline-block py-2 font-medium underline underline-offset-4">소식 목록</Link>
+      <PageHeader back={{ href: "/news", label: "소식 목록" }} title={post.title}>
         <p className="mt-3 flex flex-wrap items-center gap-x-2">
           <span className="font-semibold">{CATEGORIES[post.category]}</span>
           {post.school && <span>{post.school}</span>}
           {post.is_sample && <SampleBadge />}
         </p>
-        <h1 className="mt-2 text-4xl leading-tight font-bold tracking-tight sm:text-5xl sm:leading-tight">{post.title}</h1>
-        <div aria-hidden className="staff mt-7 opacity-50" />
-      </header>
+        <div aria-hidden className="staff mt-6 opacity-50" />
+      </PageHeader>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-14">
+      <div>
       <p className="mt-7 text-lg leading-relaxed text-muted">{post.summary}</p>
 
       <div className="mt-7 space-y-5 border-t border-line pt-7 text-[17px] leading-relaxed">
@@ -50,8 +51,10 @@ export default async function PostPage({ params }: Props) {
         )}
       </div>
 
+      </div>
+      <div>
       {post.source_url && (
-        <aside className="panel mt-9">
+        <aside className="panel mt-9 lg:mt-8">
           <p>
             출처:{" "}
             <a href={post.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">{post.source_name}</a>
@@ -64,7 +67,7 @@ export default async function PostPage({ params }: Props) {
         </aside>
       )}
 
-      <div className="mt-10 border-t border-line pt-8">
+      <div className="mt-10 border-t border-line pt-8 lg:mt-8 lg:pt-6">
         <h2 className="text-xl font-bold">버클리음대 졸업생에게 직접 물어보세요</h2>
         <p className="mt-1.5 leading-relaxed text-muted">목표와 준비 상황을 알려 주시면 맞는 선생님을 연결해 드립니다.</p>
         <Link href="/apply" className="btn btn-primary mt-5 w-full">레슨 신청</Link>
@@ -73,6 +76,8 @@ export default async function PostPage({ params }: Props) {
             {field ? `${field.label} 선생님 보기` : "선생님 보기"}
           </Link>
         </p>
+      </div>
+      </div>
       </div>
     </article>
   );

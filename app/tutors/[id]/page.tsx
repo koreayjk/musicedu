@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHeader } from "@/components/page-header";
 import { Avatar, formatWon, SampleBadge, VerifiedBadge } from "@/components/tutor-bits";
 import { Works } from "@/components/works";
 import { fieldOfMajor } from "@/lib/fields";
@@ -32,25 +33,25 @@ export default async function TutorPage({ params }: Props) {
   ];
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <Link href="/tutors" className="inline-block py-2 font-medium text-ink underline underline-offset-4">튜터 목록</Link>
-
-      <div className="mt-4 flex items-center gap-5">
-        <Avatar tutor={tutor} large />
-        <div>
-          <div className="flex flex-wrap items-center gap-x-2.5">
-            <h1 className="text-4xl font-bold tracking-tight">{tutor.name}</h1>
-            {tutor.is_sample && <SampleBadge />}
-            {tutor.diploma_verified && <VerifiedBadge />}
+    <div>
+      <PageHeader back={{ href: "/tutors", label: "튜터 목록" }} title={tutor.name}>
+        <div className="mt-4 flex items-center gap-4">
+          <Avatar tutor={tutor} />
+          <div>
+            <p className="flex flex-wrap items-center gap-x-2 text-lg font-medium">
+              {tutor.specialty}
+              {tutor.is_sample && <SampleBadge />}
+              {tutor.diploma_verified && <VerifiedBadge />}
+            </p>
+            <p className="text-sm text-muted">{field?.label}</p>
           </div>
-          <p className="mt-1 text-lg font-medium text-ink">{tutor.specialty}</p>
-          <p className="text-sm text-muted">{field?.label}</p>
         </div>
-      </div>
+      </PageHeader>
 
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-x-14">
       <p className="mt-6 text-lg leading-relaxed">{tutor.bio}</p>
 
-      <dl className="mt-8 divide-y divide-line border-y border-t-ink border-b-line">
+      <dl className="mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-6 divide-y divide-line border-y border-t-ink border-b-line">
         {facts.map(([k, v]) => (
           <div key={k} className="flex gap-4 py-3.5">
             <dt className="w-24 shrink-0 text-muted">{k}</dt>
@@ -59,6 +60,7 @@ export default async function TutorPage({ params }: Props) {
         ))}
       </dl>
 
+      <div>
       <Works tutor={tutor} photo={field && FIELD_PHOTOS[field.id]} />
 
       <Section title="수업 과목">
@@ -83,6 +85,8 @@ export default async function TutorPage({ params }: Props) {
         </ul>
         <p className="mt-3 text-sm text-muted">경력은 튜터 본인이 작성한 내용입니다.</p>
       </Section>
+      </div>
+      </div>
     </div>
   );
 }

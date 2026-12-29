@@ -41,7 +41,7 @@ export function NewsList({ posts }: { posts: PostSummary[] }) {
   const [first, ...rest] = category ? posts.filter((p) => p.category === category) : posts;
   return (
     <>
-      <nav aria-label="소식 분류" className="mt-7 flex flex-wrap gap-2">
+      <nav aria-label="소식 분류" className="mt-6 flex flex-wrap gap-2">
         {[["", "전체"], ...Object.entries(CATEGORIES)].map(([id, label]) => (
           <Link
             key={id} href={id ? `/news?category=${id}` : "/news"} replace scroll={false}

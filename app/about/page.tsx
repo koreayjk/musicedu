@@ -28,18 +28,16 @@ const FAQ = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-2xl">
-      <PhotoHeader photo={practiceRoom} width="max-w-[44.5rem]">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">서비스 소개</h1>
-        <p className="mt-3 text-lg leading-relaxed">
-          뮤직에듀는 버클리음대를 졸업한 한국인 음악인과 1:1 온라인 레슨을 받고 싶은 학생을 연결합니다.
-        </p>
-      </PhotoHeader>
+    <div>
+      <PhotoHeader
+        photo={practiceRoom} title="서비스 소개"
+        description="버클리음대를 졸업한 한국인 음악인과 1:1 온라인 레슨을 받고 싶은 학생을 연결합니다."
+      />
       <Steps title="레슨은 이렇게 연결됩니다" items={STEPS} />
       <Steps title="튜터는 이렇게 확인합니다" items={CHECKS} />
-      <section className="mt-12">
+      <section className="mt-12 md:grid md:grid-cols-[1fr_2fr] md:gap-10">
         <h2 className="text-xl font-bold">자주 묻는 질문</h2>
-        <div className="mt-4 divide-y divide-line border-y border-line">
+        <div className="mt-4 divide-y divide-line border-y border-line md:mt-0">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group">
               <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
@@ -51,16 +49,16 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <Link href="/apply" className="btn btn-primary mt-10 w-full">레슨 신청</Link>
+      <Link href="/apply" className="btn btn-primary mt-10 w-full md:ml-auto md:w-[calc((100%-2.5rem)*2/3)]">레슨 신청</Link>
     </div>
   );
 }
 
 function Steps({ title, items }: { title: string; items: string[][] }) {
   return (
-    <section className="mt-12">
+    <section className="mt-12 md:grid md:grid-cols-[1fr_2fr] md:gap-10">
       <h2 className="text-xl font-bold">{title}</h2>
-      <ol className="mt-5 space-y-5">
+      <ol className="mt-5 space-y-5 md:mt-0">
         {items.map(([name, text], i) => (
           <li key={name} className="flex gap-4">
             <span aria-hidden className="w-6 shrink-0 pt-0.5 text-xl font-bold text-brand tabular-nums">{i + 1}</span>

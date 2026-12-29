@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/page-header";
 import { DEMO_MODE, SUBMISSIONS } from "@/lib/env";
 
 export const metadata: Metadata = { title: "신청 완료", robots: { index: false } };
@@ -9,10 +10,8 @@ export default async function DonePage({ searchParams }: {
 }) {
   const isTutor = (await searchParams).type === "tutor";
   return (
-    <div className="mx-auto max-w-xl">
-      <h1 className="text-4xl font-bold tracking-tight">
-        {isTutor ? "지원서를 보냈습니다" : "레슨을 신청했습니다"}
-      </h1>
+    <div className="max-w-2xl">
+      <PageHeader back={{ href: "/", label: "홈" }} title={isTutor ? "지원서를 보냈습니다" : "레슨을 신청했습니다"} />
       {DEMO_MODE && (
         <p className="mt-5 rounded-xs bg-sample-soft p-4 font-medium text-sample">
           {SUBMISSIONS === "save"

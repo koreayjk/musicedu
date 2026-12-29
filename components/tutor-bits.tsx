@@ -4,11 +4,11 @@ import type { Tutor } from "@/lib/types";
 
 export const formatWon = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-export function Avatar({ tutor, large }: { tutor: Tutor; large?: boolean }) {
+export function Avatar({ tutor }: { tutor: Tutor }) {
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center rounded-xs bg-soft font-semibold text-ink ${large ? "size-24 text-2xl" : "size-16 text-lg"}`}
+      className="grid size-16 shrink-0 place-items-center rounded-xs bg-soft text-lg font-semibold text-ink"
     >
       {initials(tutor.name)}
     </span>

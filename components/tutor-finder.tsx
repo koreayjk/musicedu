@@ -17,10 +17,10 @@ import { TutorCard } from "./tutor-bits";
 export function FinderHeader({ field }: { field: string }) {
   const photo = FIELDS.find((f) => f.id === field)?.id;
   return (
-    <PhotoHeader photo={photo ? FIELD_PHOTOS[photo] : corridor}>
-      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">튜터 찾기</h1>
-      <p className="mt-3">모든 레슨은 온라인으로 진행합니다.</p>
-    </PhotoHeader>
+    <PhotoHeader
+      photo={photo ? FIELD_PHOTOS[photo] : corridor} title="튜터 찾기"
+      description="분야와 목표에 맞는 선생님을 찾아보세요. 모든 레슨은 온라인으로 진행합니다."
+    />
   );
 }
 
