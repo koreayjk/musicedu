@@ -20,6 +20,15 @@ npm run build
 
 샘플 튜터는 모두 가상 인물입니다. 개발 서버와 Vercel 미리보기에서만 보이고, 운영 빌드에서는 숨겨집니다.
 
+## 운영자
+
+`/admin`에서 레슨 신청, 튜터 지원, 튜터 프로필을 관리합니다. 운영자를 추가하려면:
+
+1. Supabase 대시보드의 Authentication > Users에서 "Add user"로 이메일과 비밀번호를 만듭니다(Auto Confirm 선택).
+2. SQL Editor에서 권한을 줍니다: `insert into admins (user_id) select id from auth.users where email = '운영자 이메일';`
+
+`admins`에 없는 계정은 로그인해도 아무 정보도 볼 수 없습니다(RLS).
+
 ## 신청·지원 접수
 
 - 개발 서버에서는 항상 저장됩니다(시험 접수).

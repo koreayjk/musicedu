@@ -7,6 +7,7 @@ import { KakaoButton } from "./kakao-button";
 export function BottomBar({ kakaoUrl }: { kakaoUrl?: string }) {
   const pathname = usePathname();
   const { id } = useParams<{ id?: string }>();
+  if (pathname.startsWith("/admin")) return null;
   const onTutorPage = pathname.startsWith("/tutors/") && id;
 
   return (

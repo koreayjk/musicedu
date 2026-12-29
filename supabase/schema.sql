@@ -85,6 +85,9 @@ create table admins (
   created_at timestamptz not null default now()
 );
 
+-- The application a profile was made from; unique so approving twice makes one tutor.
+alter table tutors add column application_id uuid unique references tutor_applications(id) on delete set null;
+
 create index tutors_status_idx on tutors(status);
 create index requests_status_idx on lesson_requests(status, created_at desc);
 create index requests_tutor_idx on lesson_requests(tutor_id);

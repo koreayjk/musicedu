@@ -20,8 +20,8 @@ export default async function Home() {
   return (
     <>
       <section className="on-dark relative mx-[calc(50%-50vw)] -mt-8 overflow-hidden bg-[#060606] text-white sm:-mt-12">
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col px-5 pt-12 sm:pt-16 lg:min-h-[min(40rem,calc(100svh-9rem))] lg:justify-center lg:py-16">
-          <h1 className="text-[2.5rem] leading-[1.18] font-bold tracking-[-0.02em] sm:text-5xl lg:max-w-[9em] lg:text-[2.75rem] xl:text-5xl sm:leading-[1.2]">
+        <div className="relative z-10 mx-auto flex max-w-5xl flex-col px-5 pt-12 sm:pt-16 xl:min-h-[min(40rem,calc(100svh-9rem))] xl:justify-center xl:py-16">
+          <h1 className="text-[2.5rem] leading-[1.18] font-bold tracking-[-0.02em] sm:text-5xl xl:max-w-[9em] sm:leading-[1.2]">
             버클리음대 졸업생에게 1:1로 배우는 음악
           </h1>
           <p className="mt-5 max-w-sm text-lg leading-relaxed text-[#d0d0d0]">
@@ -32,8 +32,8 @@ export default async function Home() {
         </div>
         {/* Below the text on a phone, behind it on wider screens. */}
         <Image
-          src={hero} alt="" preload sizes="(min-width: 640px) 100vw, 150vw"
-          className="mt-8 aspect-5/4 w-full object-cover object-[78%_50%] sm:aspect-video lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:h-full lg:object-right"
+          src={hero} alt="" preload sizes="(min-width: 1280px) 1152px, (min-width: 640px) 100vw, 150vw"
+          className="mt-8 aspect-5/4 w-full object-cover object-[74%_60%] sm:aspect-video lg:aspect-[21/9] xl:absolute xl:inset-y-0 xl:right-0 xl:mt-0 xl:aspect-auto xl:h-full xl:w-6xl xl:object-right xl:mask-l-from-75% xl:mask-l-to-100%"
         />
       </section>
 
