@@ -5,7 +5,9 @@ import { submitLessonRequest } from "@/app/actions";
 import { FIELDS } from "@/lib/fields";
 import { Consent, Field, SubmitRow, useServerForm } from "./form-bits";
 
-export function ApplyForm({ tutorId, fieldId }: { tutorId?: string; fieldId?: string }) {
+export function ApplyForm({ tutorId, fieldId, retention }: {
+  tutorId?: string; fieldId?: string; retention?: string;
+}) {
   const { state, pending, formProps } = useServerForm(submitLessonRequest);
   const [minor, setMinor] = useState(false);
   const { errors } = state;
@@ -52,6 +54,7 @@ export function ApplyForm({ tutorId, fieldId }: { tutorId?: string; fieldId?: st
       <Consent
         items="학생 이름, 연락처, 희망 분야와 시간, 보호자 이름(미성년자)"
         purpose="레슨 상담과 튜터 연결"
+        retention={retention}
         error={errors.privacy_agreed}
       />
       <SubmitRow pending={pending} message={state.message} label="레슨 신청" />

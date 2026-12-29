@@ -66,7 +66,7 @@ create table tutor_applications (
   specialty text check (length(specialty) <= 50),
   career text check (length(career) <= 2000),
   bio text check (length(bio) <= 1000),
-  proof_file_path text check (length(proof_file_path) <= 300), -- "proofs" 비공개 버킷 경로
+  proof_file_path text constraint proof_used_once unique check (length(proof_file_path) <= 300), -- "proofs" 비공개 버킷 경로
   privacy_agreed boolean not null check (privacy_agreed),
   status text not null default 'new' check (status in ('new','approved','rejected')),
   created_at timestamptz not null default now()
@@ -91,6 +91,13 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function private.is_admin() from public;
 grant execute on function private.is_admin() to authenticated;
+
+create function private.proof_exists(path text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from storage.objects where bucket_id = 'proofs' and name = path);
+$$;
+revoke all on function private.proof_exists(text) from public;
+grant execute on function private.proof_exists(text) to anon, authenticated;
 
 create function private.touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$
@@ -146,7 +153,9 @@ create policy requests_admin_delete on lesson_requests
   for delete to authenticated using ((select private.is_admin()));
 
 create policy applications_public_insert on tutor_applications
-  for insert to anon, authenticated with check (privacy_agreed);
+  for insert to anon, authenticated with check (
+    privacy_agreed and proof_file_path is not null and private.proof_exists(proof_file_path)
+  );
 create policy applications_admin_read on tutor_applications
   for select to authenticated using ((select private.is_admin()));
 create policy applications_admin_update on tutor_applications
@@ -157,10 +166,14 @@ create policy applications_admin_delete on tutor_applications
 create policy admins_self_read on admins
   for select to authenticated using (user_id = (select auth.uid()));
 
--- 졸업 증빙: 비공개 버킷, 운영자만 조회·삭제. No public upload policy on purpose:
--- the application form (step 5) decides how uploads are authorised.
+-- 졸업 증빙: 비공개 버킷, 운영자만 조회·삭제. Applicants can only add a new file
+-- under a random name, through a one-time URL signed by the server.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('proofs', 'proofs', false, 10485760, array['application/pdf','image/jpeg','image/png']);
+create policy proofs_public_upload on storage.objects
+  for insert to anon, authenticated with check (
+    bucket_id = 'proofs' and name ~ '^applications/[0-9a-f-]{36}\.(pdf|jpg|png)$'
+  );
 create policy proofs_admin_read on storage.objects
   for select to authenticated using (bucket_id = 'proofs' and (select private.is_admin()));
 create policy proofs_admin_delete on storage.objects

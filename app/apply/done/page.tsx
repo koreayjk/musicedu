@@ -15,7 +15,7 @@ export default async function DonePage({ searchParams }: {
       </h1>
       {DEMO_MODE && (
         <p className="mt-5 rounded-lg bg-sample-soft p-4 font-medium text-sample">
-          시연용 화면이라 입력하신 내용은 저장되거나 전달되지 않았습니다.
+          시험 접수로 저장했습니다. 시연용 화면이라 실제 상담이나 심사로 이어지지는 않습니다.
         </p>
       )}
       <p className="mt-5 text-lg leading-relaxed">

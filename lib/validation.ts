@@ -3,9 +3,13 @@ import { FIELDS, MAJORS } from "./fields.ts";
 export type FormState = { errors: Record<string, string>; message?: string };
 
 export const PROOF_MAX_BYTES = 10 * 1024 * 1024;
-export const PROOF_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+export const PROOF_EXTENSIONS: Record<string, string> = {
+  "application/pdf": "pdf",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+};
 
-const text = (d: FormData, key: string) => {
+export const text = (d: FormData, key: string) => {
   const v = d.get(key);
   return typeof v === "string" ? v.trim() : "";
 };
@@ -50,6 +54,6 @@ export function validateTutorApplication(d: FormData, thisYear = new Date().getF
 
 export function validateProof(file: { size: number; type: string } | null): string | undefined {
   if (!file || file.size === 0) return "졸업장 또는 성적증명서 사본을 첨부해 주세요.";
-  if (!PROOF_TYPES.includes(file.type)) return "PDF, JPG, PNG 파일만 첨부할 수 있습니다.";
+  if (!Object.hasOwn(PROOF_EXTENSIONS, file.type)) return "PDF, JPG, PNG 파일만 첨부할 수 있습니다.";
   if (file.size > PROOF_MAX_BYTES) return "10MB 이하 파일만 첨부할 수 있습니다.";
 }

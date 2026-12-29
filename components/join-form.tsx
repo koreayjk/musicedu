@@ -1,22 +1,39 @@
 "use client";
 
-import { submitTutorApplication } from "@/app/actions";
+import { useRef } from "react";
+import { createProofUpload, submitTutorApplication } from "@/app/actions";
 import { FIELDS } from "@/lib/fields";
-import { validateProof, validateTutorApplication } from "@/lib/validation";
+import { validateProof, validateTutorApplication, type FormState } from "@/lib/validation";
 import { Consent, Field, SubmitRow, useServerForm } from "./form-bits";
 
-// The file is checked here and stays in the browser: there is no private bucket to
-// receive it yet. Upload it straight to Supabase Storage once that exists.
-function prepare(data: FormData) {
-  const file = data.get("proof");
-  data.delete("proof");
-  const errors = validateTutorApplication(data);
-  const proof = validateProof(file instanceof File ? file : null);
-  if (proof) errors.proof = proof;
-  return errors;
-}
+export function JoinForm({ retention }: { retention?: string }) {
+  // Remember a finished upload, so a retry after an error does not send the file again.
+  const uploaded = useRef<{ file: File; path: string }>(null);
 
-export function JoinForm() {
+  async function prepare(data: FormData): Promise<FormState | undefined> {
+    const value = data.get("proof");
+    const file = value instanceof File ? value : null;
+    data.delete("proof"); // The file goes straight to private storage, not through the action.
+
+    const errors = validateTutorApplication(data);
+    const proofError = validateProof(file);
+    if (proofError) errors.proof = proofError;
+    if (!file || Object.keys(errors).length) return { errors };
+
+    const last = uploaded.current?.file;
+    const same = last?.name === file.name && last.size === file.size && last.lastModified === file.lastModified;
+    if (!same) {
+      const ticket = await createProofUpload({ size: file.size, type: file.type });
+      if ("state" in ticket) return ticket.state;
+      const ok = await fetch(ticket.url, {
+        method: "PUT", body: file, headers: { "content-type": file.type },
+      }).then((r) => r.ok, () => false);
+      if (!ok) return { errors: { proof: "파일을 올리지 못했습니다. 잠시 후 다시 시도해 주세요." } };
+      uploaded.current = { file, path: ticket.path };
+    }
+    data.set("proof_path", uploaded.current!.path);
+  }
+
   const { state, pending, formProps } = useServerForm(submitTutorApplication, prepare);
   const { errors } = state;
   return (
@@ -60,6 +77,7 @@ export function JoinForm() {
       <Consent
         items="이름, 이메일, 전화번호, 전공과 졸업연도, 경력, 졸업 증빙 서류"
         purpose="졸업 여부 확인과 튜터 등록. 증빙 서류는 운영자만 봅니다."
+        retention={retention}
         error={errors.privacy_agreed}
       />
       <SubmitRow pending={pending} message={state.message} label="튜터 지원" />

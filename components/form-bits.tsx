@@ -9,14 +9,14 @@ import type { FormState } from "@/lib/validation";
  */
 export function useServerForm(
   action: (s: FormState, d: FormData) => Promise<FormState>,
-  prepare?: (d: FormData) => Record<string, string>,
+  /** Client-side work before the action. Returning a state stops the submission. */
+  prepare?: (d: FormData) => Promise<FormState | undefined>,
 ) {
   const ref = useRef<HTMLFormElement>(null);
   const [state, dispatch, pending] = useActionState(
     async (prev: FormState, data: FormData) => {
-      const clientErrors = prepare?.(data) ?? {};
-      if (Object.keys(clientErrors).length) return { errors: clientErrors };
-      return action(prev, data);
+      const stopped = await prepare?.(data);
+      return stopped ?? action(prev, data);
     },
     { errors: {} },
   );
@@ -66,14 +66,16 @@ export function FieldError({ name, error }: { name: string; error?: string }) {
   return error ? <p id={`${name}-error`} className="mt-1.5 text-sm font-medium text-danger">{error}</p> : null;
 }
 
-export function Consent({ items, purpose, error }: { items: string; purpose: string; error?: string }) {
+export function Consent({ items, purpose, retention, error }: {
+  items: string; purpose: string; retention?: string; error?: string;
+}) {
   return (
     <div className="panel">
       <h2 className="font-bold">개인정보 수집 안내</h2>
       <dl className="mt-3 space-y-1.5 text-sm leading-relaxed">
         <div><dt className="inline font-semibold">항목: </dt><dd className="inline text-muted">{items}</dd></div>
         <div><dt className="inline font-semibold">목적: </dt><dd className="inline text-muted">{purpose}</dd></div>
-        <div><dt className="inline font-semibold">보유 기간: </dt><dd className="inline text-muted">정식 접수 전에 확정해 안내합니다.</dd></div>
+        <div><dt className="inline font-semibold">보유 기간: </dt><dd className="inline text-muted">{retention ?? "정식 접수 전에 확정해 안내합니다."}</dd></div>
         <div><dd className="text-muted">동의하지 않을 수 있으며, 이 경우 접수가 되지 않습니다.</dd></div>
       </dl>
       <label className="mt-3 flex min-h-11 items-center gap-3 font-semibold">

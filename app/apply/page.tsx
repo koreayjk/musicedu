@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplyForm } from "@/components/apply-form";
 import { Avatar, formatWon, SampleBadge } from "@/components/tutor-bits";
+import { PRIVACY_RETENTION } from "@/lib/env";
 import { fieldOfMajor } from "@/lib/fields";
 import { getTutor } from "@/lib/tutors";
 
@@ -35,7 +36,7 @@ export default async function ApplyPage({ searchParams }: {
           <Link href="/tutors" className="font-semibold text-pine underline underline-offset-4">튜터 찾기</Link>에서 선택해 주세요.
         </p>
       )}
-      <ApplyForm tutorId={tutor?.id} fieldId={tutor && fieldOfMajor(tutor.major)?.id} />
+      <ApplyForm tutorId={tutor?.id} fieldId={tutor && fieldOfMajor(tutor.major)?.id} retention={PRIVACY_RETENTION} />
     </div>
   );
 }
