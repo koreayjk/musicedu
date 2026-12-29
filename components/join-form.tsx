@@ -25,6 +25,7 @@ export function JoinForm({ retention }: { retention?: string }) {
     if (!same) {
       const ticket = await createProofUpload({ size: file.size, type: file.type });
       if ("state" in ticket) return ticket.state;
+      if ("simulated" in ticket) return;
       const ok = await fetch(ticket.url, {
         method: "PUT", body: file, headers: { "content-type": file.type },
       }).then((r) => r.ok, () => false);

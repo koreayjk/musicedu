@@ -10,6 +10,16 @@ export const DEMO_MODE =
 /** How long personal data is kept, as shown in the consent notice. */
 export const PRIVACY_RETENTION = process.env.PRIVACY_RETENTION?.trim() || undefined;
 
-// People must be told the retention period, so the live site cannot open without one.
-export const SUBMISSIONS_OPEN =
-  DEMO_MODE || (process.env.ACCEPT_SUBMISSIONS === "true" && PRIVACY_RETENTION !== undefined);
+/**
+ * save:     store what people submit. People must be told the retention period,
+ *           so a deployed site cannot save without one.
+ * simulate: walk through the forms without storing or uploading anything (shared demos).
+ * closed:   refuse.
+ */
+export const SUBMISSIONS: "save" | "simulate" | "closed" =
+  process.env.NODE_ENV !== "production" ||
+  (process.env.ACCEPT_SUBMISSIONS === "true" && PRIVACY_RETENTION !== undefined)
+    ? "save"
+    : DEMO_MODE
+      ? "simulate"
+      : "closed";
