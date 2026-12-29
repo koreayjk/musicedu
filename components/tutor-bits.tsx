@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { fieldOfMajor, type FieldId } from "@/lib/fields";
+import { initials } from "@/lib/initials";
 import type { Tutor } from "@/lib/types";
 
 export const formatWon = (n: number) => `${n.toLocaleString("ko-KR")}원`;
@@ -21,7 +22,7 @@ export function Avatar({ tutor, large }: { tutor: Tutor; large?: boolean }) {
       aria-hidden
       className={`grid shrink-0 place-items-center rounded-full font-bold ${tint} ${large ? "size-20 text-2xl" : "size-14 text-base"}`}
     >
-      {tutor.avatar.text}
+      {initials(tutor.name)}
     </span>
   );
 }

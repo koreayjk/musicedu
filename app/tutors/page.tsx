@@ -5,6 +5,9 @@ import { getTutors } from "@/lib/tutors";
 
 export const metadata: Metadata = { title: "튜터 찾기" };
 
+// Pick up tutor changes within a minute, without a new deployment.
+export const revalidate = 60;
+
 export default async function TutorsPage() {
   const tutors = await getTutors();
   return (

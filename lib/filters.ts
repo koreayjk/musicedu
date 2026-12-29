@@ -68,7 +68,7 @@ export function filterTutors(tutors: Tutor[], f: Filters): Tutor[] {
 
     // Join with a separator so a word cannot match across two values.
     const haystack = [
-      t.name, t.name_en, t.major, t.specialty, t.location, t.bio, field?.label ?? "",
+      t.name, t.name_en ?? "", t.major, t.specialty, t.location, t.bio, field?.label ?? "",
       ...t.subjects, ...t.tags, ...t.career, ...t.target_students,
     ].map(normalize).join("|");
     return words.every((w) => haystack.includes(w));

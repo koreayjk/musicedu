@@ -5,6 +5,7 @@ import { FIELDS, fieldOfMajor } from "../lib/fields.ts";
 import {
   EMPTY_FILTERS, filterTutors, filtersFromParams, filtersToQuery, PRICE_BANDS, TARGET_GROUPS,
 } from "../lib/filters.ts";
+import { initials } from "../lib/initials.ts";
 import type { Tutor } from "../lib/types.ts";
 
 const tutors: Tutor[] = JSON.parse(
@@ -46,4 +47,11 @@ test("filters combine, and survive a round trip through the URL", () => {
   assert.deepEqual(run({ field: "performance", region: "광주" }).map((t) => t.name), ["고은채"]);
   const f = { ...EMPTY_FILTERS, q: "A&R 진로", target: "초·중·고 학생" };
   assert.deepEqual(filtersFromParams(new URLSearchParams(filtersToQuery(f))), f);
+});
+
+test("initials show the given name, including after a two-syllable surname", () => {
+  assert.equal(initials("김서윤"), "서윤");
+  assert.equal(initials("남궁현"), "현");
+  assert.equal(initials("이솔"), "솔");
+  assert.equal(initials("Jane Doe"), "JD");
 });

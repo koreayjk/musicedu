@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar, formatWon, placeAndMode, SampleBadge } from "@/components/tutor-bits";
 import { fieldOfMajor } from "@/lib/fields";
-import { getTutor, getTutors } from "@/lib/tutors";
+import { getTutor } from "@/lib/tutors";
 
 type Props = { params: Promise<{ id: string }> };
 
-export async function generateStaticParams() {
-  return (await getTutors()).map((t) => ({ id: t.id }));
-}
+// Render each profile on first visit, then refresh it at most once a minute.
+export const revalidate = 60;
+export const generateStaticParams = () => [];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tutor = await getTutor((await params).id);
@@ -67,7 +67,7 @@ export default async function TutorPage({ params }: Props) {
         <p className="font-medium">버클리음대 졸업, {tutor.graduation_year}년</p>
         <p className="text-muted">{tutor.major}</p>
         <p className="mt-2 text-sm font-semibold">
-          {tutor.verification.diploma_verified ? "졸업 확인" : "졸업 서류 확인 전"}
+          {tutor.diploma_verified ? "졸업 확인" : "졸업 서류 확인 전"}
         </p>
       </Section>
 

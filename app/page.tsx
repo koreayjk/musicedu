@@ -3,6 +3,9 @@ import { TutorCard } from "@/components/tutor-bits";
 import { FIELDS } from "@/lib/fields";
 import { getFeaturedTutors } from "@/lib/tutors";
 
+// Pick up tutor changes within a minute, without a new deployment.
+export const revalidate = 60;
+
 export default async function Home() {
   const featured = await getFeaturedTutors();
   return (
