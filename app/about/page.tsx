@@ -49,7 +49,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <Link href="/apply" className="btn btn-primary mt-10 w-full md:ml-auto md:w-[calc((100%-2.5rem)*2/3)]">레슨 신청</Link>
+      <Link href="/apply" className="btn btn-primary mt-10 w-full md:ml-[calc((100%-2.5rem)/3+2.5rem)] md:w-[calc((100%-2.5rem)*2/3)]">레슨 신청</Link>
     </div>
   );
 }
