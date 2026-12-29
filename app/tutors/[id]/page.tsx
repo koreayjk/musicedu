@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { RatingLine, Reviews } from "@/components/reviews";
-import { Avatar, formatWon, SampleBadge, VerifiedBadge } from "@/components/tutor-bits";
+import { formatWon, SampleBadge, VerifiedBadge } from "@/components/tutor-bits";
 import { Works } from "@/components/works";
-import { fieldOfMajor } from "@/lib/fields";
-import { FIELD_PHOTOS } from "@/lib/photos";
+import { POST_PHOTOS } from "@/lib/photos";
 import { sampleRating } from "@/lib/sample-reviews";
+import { tileOf } from "@/lib/tutor-photo";
+import { BANDS } from "@/lib/tutor-photos";
 import { getTutor } from "@/lib/tutors";
 
 type Props = { params: Promise<{ id: string }> };
@@ -26,7 +27,6 @@ export default async function TutorPage({ params }: Props) {
   if (!tutor) notFound();
 
   const rating = sampleRating(tutor);
-  const field = fieldOfMajor(tutor.major);
   const facts: [string, string][] = [
     ["시간당 수업료", formatWon(tutor.hourly_rate_krw)],
     ["체험 레슨", tutor.trial_lesson ? `${tutor.trial_minutes}분 가능` : "없음"],
@@ -37,23 +37,15 @@ export default async function TutorPage({ params }: Props) {
 
   return (
     <div>
-      <PageHeader back={{ href: "/tutors", label: "튜터 목록" }} title={tutor.name}>
-        <div className="mt-4 flex items-center gap-4">
-          <Avatar tutor={tutor} />
-          <div>
-            <p className="flex flex-wrap items-center gap-x-2 text-lg font-medium">
-              {tutor.specialty}
-              {tutor.is_sample && <SampleBadge />}
-              {tutor.diploma_verified && <VerifiedBadge />}
-            </p>
-            <p className="text-sm text-muted">{field?.label}</p>
-            {rating && (
-              <p className="text-sm text-muted">
-                <a href="#reviews" className="inline-block py-1 underline-offset-4 hover:underline"><RatingLine rating={rating} /></a>
-              </p>
-            )}
-          </div>
-        </div>
+      <PageHeader back={{ href: "/tutors", label: "튜터 목록" }} title={tutor.name} photo={BANDS[tileOf(tutor)]}>
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 text-lg font-medium">
+          {tutor.specialty}
+          {tutor.is_sample && <SampleBadge />}
+          {tutor.diploma_verified && <VerifiedBadge />}
+        </p>
+        {rating && (
+          <p><a href="#reviews" className="inline-block py-2 underline-offset-4 hover:underline"><RatingLine rating={rating} /></a></p>
+        )}
       </PageHeader>
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-x-14">
@@ -69,7 +61,7 @@ export default async function TutorPage({ params }: Props) {
       </dl>
 
       <div>
-      <Works tutor={tutor} photo={field && FIELD_PHOTOS[field.id]} />
+      <Works tutor={tutor} photo={POST_PHOTOS.audition} />
       <Reviews tutor={tutor} />
 
       <Section title="수업 과목">

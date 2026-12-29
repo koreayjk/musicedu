@@ -6,7 +6,7 @@ export function RatingLine({ rating }: { rating: Rating }) {
   if (rating.average === null) return <>새로 온 튜터</>;
   return (
     <>
-      <span className="font-bold text-ink tabular-nums">
+      <span className="font-bold tabular-nums">
         <span aria-hidden>★ </span><span className="sr-only">별점 5점 만점에 </span>{rating.average.toFixed(1)}
       </span>{" "}
       후기 {rating.reviews.length}개

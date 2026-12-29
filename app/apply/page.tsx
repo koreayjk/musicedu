@@ -23,7 +23,7 @@ export default async function ApplyPage({ searchParams }: {
       <div className="max-w-2xl">
       {tutor ? (
         <div className="panel mt-6 flex items-center gap-4">
-          <Avatar tutor={tutor} />
+          <Avatar tutor={tutor} small />
           <div className="min-w-0 flex-1">
             <p className="flex flex-wrap items-center gap-x-2 font-bold">
               {tutor.name} {tutor.is_sample && <SampleBadge />}

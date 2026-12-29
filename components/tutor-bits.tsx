@@ -1,18 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import { initials } from "@/lib/initials";
 import { sampleRating } from "@/lib/sample-reviews";
+import { tileOf } from "@/lib/tutor-photo";
+import { TILES } from "@/lib/tutor-photos";
 import type { Tutor } from "@/lib/types";
 import { RatingLine } from "./reviews";
 
 export const formatWon = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-export function Avatar({ tutor }: { tutor: Tutor }) {
+/** Initials over a photo of the tutor's instrument; never a face. */
+export function Avatar({ tutor, small }: { tutor: Tutor; small?: boolean }) {
   return (
-    <span
-      aria-hidden
-      className="grid size-16 shrink-0 place-items-center rounded-xs bg-soft text-lg font-semibold text-ink"
-    >
-      {initials(tutor.name)}
+    <span aria-hidden className={`relative block shrink-0 overflow-hidden rounded-xs bg-ink ${small ? "size-16" : "aspect-4/5 w-24 self-start sm:w-32"}`}>
+      <Image
+        src={TILES[tileOf(tutor)]} alt="" fill sizes={small ? "64px" : "(min-width: 640px) 128px, 96px"}
+        className="object-cover transition-opacity duration-200 group-hover:opacity-80"
+      />
+      <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/15 to-transparent" />
+      <span className={`absolute font-bold text-white ${small ? "bottom-1 left-2 text-sm" : "bottom-2 left-3 text-lg"}`}>{initials(tutor.name)}</span>
     </span>
   );
 }
@@ -45,7 +51,7 @@ export function TutorCard({ tutor, heading: H = "h2" }: { tutor: Tutor; heading?
         </div>
         <p className="font-medium">{tutor.specialty}</p>
         <p className="text-sm text-muted">버클리음대 {tutor.graduation_year}년 졸업</p>
-        {rating && <p className="mt-1 text-sm text-muted"><RatingLine rating={rating} /></p>}
+        {rating && <p className="mt-1 text-sm"><RatingLine rating={rating} /></p>}
         <p className="mt-2 mb-4 leading-relaxed text-muted">{tutor.bio}</p>
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="font-bold tabular-nums">
