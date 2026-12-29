@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PhotoHeader } from "@/components/photo-header";
 import { SampleBadge } from "@/components/tutor-bits";
 import { FIELDS } from "@/lib/fields";
 import { getPost } from "@/lib/news";
+import { CATEGORY_PHOTOS } from "@/lib/photos";
 import { CATEGORIES, formatDay, toBlocks } from "@/lib/posts";
 
 type Props = { params: Promise<{ id: string }> };
@@ -23,16 +25,18 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-2xl">
-      <Link href="/news" className="inline-block py-2 font-medium underline underline-offset-4">소식 목록</Link>
-      <p className="mt-4 flex flex-wrap items-center gap-x-2 text-muted">
-        <span className="font-semibold text-ink">{CATEGORIES[post.category]}</span>
-        {post.school && <span>{post.school}</span>}
-        {post.is_sample && <SampleBadge />}
-      </p>
-      <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{post.title}</h1>
-      <p className="mt-4 text-lg leading-relaxed text-muted">{post.summary}</p>
+      <PhotoHeader photo={CATEGORY_PHOTOS[post.category]} width="max-w-[44.5rem]">
+        <Link href="/news" className="inline-block py-2 font-medium underline underline-offset-4">소식 목록</Link>
+        <p className="mt-3 flex flex-wrap items-center gap-x-2">
+          <span className="font-semibold">{CATEGORIES[post.category]}</span>
+          {post.school && <span>{post.school}</span>}
+          {post.is_sample && <SampleBadge />}
+        </p>
+        <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{post.title}</h1>
+      </PhotoHeader>
+      <p className="mt-7 text-lg leading-relaxed text-muted">{post.summary}</p>
 
-      <div className="mt-8 space-y-5 border-t border-ink pt-7 text-[17px] leading-relaxed">
+      <div className="mt-7 space-y-5 border-t border-ink pt-7 text-[17px] leading-relaxed">
         {toBlocks(post.body).map((b, i) =>
           b.type === "ul" ? (
             <ul key={i} className="list-disc space-y-1.5 pl-5 marker:text-muted">{b.items.map((t, j) => <li key={j}>{t}</li>)}</ul>

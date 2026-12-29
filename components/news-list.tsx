@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CATEGORIES, formatDay, isCategory, type Post } from "@/lib/posts";
+import { CATEGORIES, formatDay, isCategory, type CategoryId, type Post } from "@/lib/posts";
+import { CATEGORY_PHOTOS, NEWS_PHOTO } from "@/lib/photos";
+import { PhotoHeader } from "./photo-header";
 import { SampleBadge } from "./tutor-bits";
 
 export type PostSummary = Omit<Post, "body">;
@@ -24,12 +26,24 @@ export function PostItem({ post, heading: H = "h2" }: { post: PostSummary; headi
   );
 }
 
+export function NewsHeader({ category }: { category: CategoryId | "" }) {
+  return (
+    <PhotoHeader photo={category ? CATEGORY_PHOTOS[category] : NEWS_PHOTO} width="max-w-[44.5rem]">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">소식</h1>
+      <p className="mt-3 leading-relaxed">
+        해외 음대 입시와 학교 소식을 원문에서 확인해 한국어로 정리합니다. 학교가 운영하는 공식 안내는 아닙니다.
+      </p>
+    </PhotoHeader>
+  );
+}
+
 export function NewsList({ posts }: { posts: PostSummary[] }) {
   const param = useSearchParams().get("category") ?? "";
   const category = isCategory(param) ? param : "";
   const shown = category ? posts.filter((p) => p.category === category) : posts;
   return (
     <>
+      <NewsHeader category={category} />
       <nav aria-label="소식 분류" className="mt-6 flex flex-wrap gap-2">
         {[["", "전체"], ...Object.entries(CATEGORIES)].map(([id, label]) => (
           <Link

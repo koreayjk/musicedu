@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FIELDS } from "@/lib/fields";
@@ -11,22 +10,17 @@ import {
 import { FIELD_PHOTOS } from "@/lib/photos";
 import type { Tutor } from "@/lib/types";
 import practiceRoom from "@/public/photos/practice-room.jpg";
+import { PhotoHeader } from "./photo-header";
 import { TutorCard } from "./tutor-bits";
 
 /** Page title over a dimmed photo of the chosen field. */
 export function FinderHeader({ field }: { field: string }) {
   const photo = FIELDS.find((f) => f.id === field)?.id;
   return (
-    <div className="relative mx-[calc(50%-50vw)] -mt-8 overflow-hidden bg-[#060606] text-white sm:-mt-12">
-      <Image
-        key={photo ?? "all"} src={photo ? FIELD_PHOTOS[photo] : practiceRoom} alt="" fill preload sizes="100vw"
-        className="object-cover opacity-45 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none"
-      />
-      <div className="relative mx-auto max-w-5xl px-5 pt-20 pb-7 sm:pt-32 sm:pb-10">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">튜터 찾기</h1>
-        <p className="mt-3">모든 레슨은 온라인으로 진행합니다.</p>
-      </div>
-    </div>
+    <PhotoHeader photo={photo ? FIELD_PHOTOS[photo] : practiceRoom}>
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">튜터 찾기</h1>
+      <p className="mt-3">모든 레슨은 온라인으로 진행합니다.</p>
+    </PhotoHeader>
   );
 }
 
