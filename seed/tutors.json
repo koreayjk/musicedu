@@ -1,0 +1,1193 @@
+{
+  "_notice": "개발용 가상 데이터입니다. 모든 인물·경력은 허구이며, 실제 튜터 프로필을 받으면 전부 교체해야 합니다. 공개 서비스에 실제 튜터처럼 노출하지 마세요.",
+  "tutors": [
+    {
+      "id": "sample-001",
+      "is_sample": true,
+      "name": "김서윤",
+      "name_en": "Seoyun Kim",
+      "school": "Berklee College of Music",
+      "major": "Performance",
+      "specialty": "보컬",
+      "graduation_year": 2019,
+      "location": "서울 마포구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "보컬",
+        "실용음악 입시",
+        "버클리 오디션 준비"
+      ],
+      "target_students": [
+        "입시생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 90000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "국내 기획사 보컬 트레이너 4년",
+        "드라마 OST 가창 참여 6곡",
+        "대학 실용음악과 출강 2년"
+      ],
+      "bio": "발성 교정부터 오디션 곡 해석까지, 목 상태에 맞춘 연습 루틴을 함께 만듭니다.",
+      "tags": [
+        "입시",
+        "오디션",
+        "발성"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "서윤"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-002",
+      "is_sample": true,
+      "name": "박준호",
+      "name_en": "Junho Park",
+      "school": "Berklee College of Music",
+      "major": "Performance",
+      "specialty": "기타",
+      "graduation_year": 2017,
+      "location": "서울 강남구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "일렉기타",
+        "재즈기타",
+        "즉흥연주"
+      ],
+      "target_students": [
+        "입시생",
+        "전공생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 80000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "앨범 세션 녹음 80여 곡",
+        "방송 음악 프로그램 하우스밴드 3년",
+        "개인 연주 앨범 1장 발매"
+      ],
+      "bio": "코드톤과 리듬부터 다시 잡아, 악보 없이도 연주할 수 있는 귀를 만들어 드립니다.",
+      "tags": [
+        "세션",
+        "재즈",
+        "즉흥"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "준호"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-003",
+      "is_sample": true,
+      "name": "이하은",
+      "name_en": "Haeun Lee",
+      "school": "Berklee College of Music",
+      "major": "Performance",
+      "specialty": "피아노",
+      "graduation_year": 2020,
+      "location": "경기 성남시",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "재즈피아노",
+        "반주법",
+        "화성학"
+      ],
+      "target_students": [
+        "입시생",
+        "성인 취미",
+        "교회 반주자"
+      ],
+      "hourly_rate_krw": 70000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "재즈 트리오 리더 활동",
+        "뮤지컬 공연 건반 세션 2작품",
+        "교회 음악팀 디렉터 3년"
+      ],
+      "bio": "코드 반주가 막막한 분께 보이싱과 리듬 패턴을 단계별로 알려드립니다.",
+      "tags": [
+        "재즈",
+        "반주",
+        "화성학"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "하은"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-004",
+      "is_sample": true,
+      "name": "최민재",
+      "name_en": "Minjae Choi",
+      "school": "Berklee College of Music",
+      "major": "Performance",
+      "specialty": "드럼",
+      "graduation_year": 2016,
+      "location": "서울 용산구",
+      "lesson_mode": "대면",
+      "subjects": [
+        "드럼",
+        "리듬 트레이닝",
+        "앙상블"
+      ],
+      "target_students": [
+        "입시생",
+        "전공생"
+      ],
+      "hourly_rate_krw": 80000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "콘서트 투어 세션 5년",
+        "실용음악 입시 지도 6년",
+        "드럼 교재 공동 집필"
+      ],
+      "bio": "메트로놈과 친해지는 법부터 장르별 그루브까지 실전 위주로 수업합니다.",
+      "tags": [
+        "입시",
+        "투어 세션",
+        "그루브"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "민재"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-005",
+      "is_sample": true,
+      "name": "정유나",
+      "name_en": "Yuna Jung",
+      "school": "Berklee College of Music",
+      "major": "Performance",
+      "specialty": "베이스",
+      "graduation_year": 2021,
+      "location": "온라인(보스턴 거주)",
+      "lesson_mode": "온라인",
+      "subjects": [
+        "일렉베이스",
+        "버클리 오디션 준비",
+        "영어 음악 용어"
+      ],
+      "target_students": [
+        "입시생",
+        "유학 준비생"
+      ],
+      "hourly_rate_krw": 60000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "보스턴 지역 클럽 정기 연주",
+        "버클리 재학 중 앙상블 장학생",
+        "레코딩 세션 다수"
+      ],
+      "bio": "버클리 오디션과 입학 후 수업 방식을 가장 최근에 경험한 선배로서 준비를 돕습니다.",
+      "tags": [
+        "유학 준비",
+        "오디션",
+        "온라인"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "유나"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-006",
+      "is_sample": true,
+      "name": "한지우",
+      "name_en": "Jiwoo Han",
+      "school": "Berklee College of Music",
+      "major": "Performance in Global Jazz",
+      "specialty": "색소폰",
+      "graduation_year": 2018,
+      "location": "서울 서대문구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "색소폰",
+        "재즈 즉흥연주",
+        "이어 트레이닝"
+      ],
+      "target_students": [
+        "전공생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 90000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "국내외 재즈 페스티벌 출연",
+        "재즈 쿼텟 정규 앨범 2장",
+        "대학 재즈 앙상블 지도"
+      ],
+      "bio": "트랜스크립션과 이어 트레이닝으로 자기 언어를 만드는 수업을 합니다.",
+      "tags": [
+        "재즈",
+        "즉흥",
+        "이어 트레이닝"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "지우"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-007",
+      "is_sample": true,
+      "name": "윤태경",
+      "name_en": "Taekyung Yoon",
+      "school": "Berklee College of Music",
+      "major": "Songwriting",
+      "specialty": "작사·작곡",
+      "graduation_year": 2019,
+      "location": "서울 성동구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "송라이팅",
+        "탑라인",
+        "작사"
+      ],
+      "target_students": [
+        "입시생",
+        "싱어송라이터 지망생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 100000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "K-POP 앨범 수록곡 작곡 참여 15곡",
+        "송캠프 참가 다수",
+        "싱어송라이터 EP 2장 발매"
+      ],
+      "bio": "한 곡을 끝까지 완성하는 경험을 목표로, 멜로디와 가사를 함께 다듬습니다.",
+      "tags": [
+        "K-POP",
+        "탑라인",
+        "작사"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "태경"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-008",
+      "is_sample": true,
+      "name": "송예린",
+      "name_en": "Yerin Song",
+      "school": "Berklee College of Music",
+      "major": "Songwriting",
+      "specialty": "작곡·보컬",
+      "graduation_year": 2022,
+      "location": "부산 해운대구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "송라이팅",
+        "보컬",
+        "포트폴리오 제작"
+      ],
+      "target_students": [
+        "입시생",
+        "싱어송라이터 지망생"
+      ],
+      "hourly_rate_krw": 70000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "인디 싱글 6곡 발매",
+        "라이브 클럽 정기 공연",
+        "음악 창작 워크숍 강사"
+      ],
+      "bio": "자작곡 포트폴리오가 필요한 입시생에게 곡 구성과 데모 녹음까지 도와드립니다.",
+      "tags": [
+        "포트폴리오",
+        "자작곡",
+        "부산"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "예린"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-009",
+      "is_sample": true,
+      "name": "강도현",
+      "name_en": "Dohyun Kang",
+      "school": "Berklee College of Music",
+      "major": "Composition",
+      "specialty": "작곡",
+      "graduation_year": 2015,
+      "location": "서울 서초구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "작곡",
+        "화성학",
+        "대위법",
+        "오케스트레이션"
+      ],
+      "target_students": [
+        "입시생",
+        "전공생"
+      ],
+      "hourly_rate_krw": 100000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "오케스트라 위촉 작품 3편 초연",
+        "대학 작곡 이론 강의 5년",
+        "창작 뮤지컬 음악감독"
+      ],
+      "bio": "화성학과 대위법을 실제 곡 쓰기에 연결해, 이론이 손에 붙도록 가르칩니다.",
+      "tags": [
+        "화성학",
+        "이론",
+        "오케스트레이션"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "도현"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-010",
+      "is_sample": true,
+      "name": "임소희",
+      "name_en": "Sohee Lim",
+      "school": "Berklee College of Music",
+      "major": "Jazz Composition",
+      "specialty": "편곡",
+      "graduation_year": 2017,
+      "location": "서울 마포구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "재즈 편곡",
+        "빅밴드 라이팅",
+        "화성학"
+      ],
+      "target_students": [
+        "전공생",
+        "현직 연주자"
+      ],
+      "hourly_rate_krw": 110000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "빅밴드 편곡 30여 곡",
+        "재즈 오케스트라 상임 편곡자",
+        "편곡 마스터클래스 진행"
+      ],
+      "bio": "혼 섹션 보이싱과 리하모니제이션을 악보 첨삭 방식으로 지도합니다.",
+      "tags": [
+        "편곡",
+        "빅밴드",
+        "첨삭"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "소희"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-011",
+      "is_sample": true,
+      "name": "오승민",
+      "name_en": "Seungmin Oh",
+      "school": "Berklee College of Music",
+      "major": "Film and Media Scoring",
+      "specialty": "영상음악",
+      "graduation_year": 2016,
+      "location": "서울 강남구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "영화음악 작곡",
+        "미디 오케스트레이션",
+        "포트폴리오 제작"
+      ],
+      "target_students": [
+        "전공생",
+        "유학 준비생",
+        "현직 작곡가"
+      ],
+      "hourly_rate_krw": 120000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "장편영화 음악 4편",
+        "드라마 음악팀 작곡 3년",
+        "광고 음악 40여 편"
+      ],
+      "bio": "영상에 음악을 입히는 과정을 실제 장면으로 실습하며 포트폴리오를 만듭니다.",
+      "tags": [
+        "영화음악",
+        "드라마",
+        "포트폴리오"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "승민"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-012",
+      "is_sample": true,
+      "name": "신가은",
+      "name_en": "Gaeun Shin",
+      "school": "Berklee College of Music",
+      "major": "Film and Media Scoring",
+      "specialty": "영상음악",
+      "graduation_year": 2021,
+      "location": "온라인(LA 거주)",
+      "lesson_mode": "온라인",
+      "subjects": [
+        "영화음악 작곡",
+        "스코어 준비",
+        "유학 포트폴리오"
+      ],
+      "target_students": [
+        "유학 준비생",
+        "전공생"
+      ],
+      "hourly_rate_krw": 80000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "LA 작곡가 어시스턴트 2년",
+        "단편영화 음악 12편",
+        "스코어링 세션 준비 실무"
+      ],
+      "bio": "현지 스튜디오 실무 기준으로 데모와 스코어 정리 방법을 알려드립니다.",
+      "tags": [
+        "LA",
+        "실무",
+        "온라인"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "가은"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-013",
+      "is_sample": true,
+      "name": "배현우",
+      "name_en": "Hyunwoo Bae",
+      "school": "Berklee College of Music",
+      "major": "Game and Interactive Media Scoring",
+      "specialty": "게임음악",
+      "graduation_year": 2020,
+      "location": "경기 성남시 판교",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "게임음악 작곡",
+        "인터랙티브 오디오",
+        "미들웨어 기초"
+      ],
+      "target_students": [
+        "전공생",
+        "직장인",
+        "게임 개발자"
+      ],
+      "hourly_rate_krw": 90000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "모바일 게임 음악 8종",
+        "게임사 사운드팀 근무 3년",
+        "인디게임 음악상 후보"
+      ],
+      "bio": "반복 재생에도 질리지 않는 루프 작곡과 게임 엔진 연동까지 다룹니다.",
+      "tags": [
+        "게임음악",
+        "판교",
+        "루프"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "현우"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-014",
+      "is_sample": true,
+      "name": "문채원",
+      "name_en": "Chaewon Moon",
+      "school": "Berklee College of Music",
+      "major": "Contemporary Writing and Production",
+      "specialty": "편곡·프로듀싱",
+      "graduation_year": 2018,
+      "location": "서울 영등포구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "편곡",
+        "스트링 라이팅",
+        "미디 프로듀싱"
+      ],
+      "target_students": [
+        "전공생",
+        "현직 작곡가"
+      ],
+      "hourly_rate_krw": 100000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "가요 앨범 스트링 편곡 50여 곡",
+        "방송 음악 프로그램 편곡",
+        "뮤지컬 편곡 2작품"
+      ],
+      "bio": "데모를 방송·음원 수준 편곡으로 끌어올리는 과정을 곡별로 첨삭합니다.",
+      "tags": [
+        "스트링",
+        "편곡",
+        "첨삭"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "채원"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-015",
+      "is_sample": true,
+      "name": "조성훈",
+      "name_en": "Sunghoon Cho",
+      "school": "Berklee College of Music",
+      "major": "Music Production and Engineering",
+      "specialty": "믹싱·레코딩",
+      "graduation_year": 2014,
+      "location": "서울 마포구",
+      "lesson_mode": "대면",
+      "subjects": [
+        "믹싱",
+        "레코딩",
+        "프로툴스"
+      ],
+      "target_students": [
+        "전공생",
+        "현직 엔지니어",
+        "홈레코딩 입문자"
+      ],
+      "hourly_rate_krw": 120000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "상업 스튜디오 치프 엔지니어 6년",
+        "음원 믹싱 300여 곡",
+        "음향 관련 대학 강의"
+      ],
+      "bio": "본인 곡의 멀티트랙을 가져오면 믹싱 과정을 함께 보며 이유를 설명합니다.",
+      "tags": [
+        "믹싱",
+        "스튜디오",
+        "프로툴스"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "성훈"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-016",
+      "is_sample": true,
+      "name": "권나연",
+      "name_en": "Nayeon Kwon",
+      "school": "Berklee College of Music",
+      "major": "Music Production and Engineering",
+      "specialty": "프로듀싱",
+      "graduation_year": 2022,
+      "location": "서울 성북구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "홈레코딩",
+        "보컬 녹음·튠",
+        "로직 프로"
+      ],
+      "target_students": [
+        "싱어송라이터 지망생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 60000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "인디 아티스트 EP 프로듀싱 5장",
+        "녹음실 어시스턴트 2년",
+        "유튜브 음악 채널 운영"
+      ],
+      "bio": "방에서 녹음한 소리를 발매 가능한 수준으로 만드는 최소한의 장비와 순서를 알려드립니다.",
+      "tags": [
+        "홈레코딩",
+        "로직",
+        "입문"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "나연"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-017",
+      "is_sample": true,
+      "name": "황지호",
+      "name_en": "Jiho Hwang",
+      "school": "Berklee College of Music",
+      "major": "Electronic Production and Design",
+      "specialty": "전자음악",
+      "graduation_year": 2019,
+      "location": "서울 용산구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "에이블톤 라이브",
+        "사운드 디자인",
+        "신디사이저"
+      ],
+      "target_students": [
+        "전공생",
+        "프로듀서 지망생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 90000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "K-POP 트랙 프로듀싱 20여 곡",
+        "전자음악 페스티벌 라이브셋",
+        "샘플팩 제작·판매"
+      ],
+      "bio": "프리셋 없이 원하는 소리를 직접 만드는 신스 사운드 디자인을 가르칩니다.",
+      "tags": [
+        "에이블톤",
+        "사운드 디자인",
+        "트랙메이킹"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "지호"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-018",
+      "is_sample": true,
+      "name": "서유진",
+      "name_en": "Yujin Seo",
+      "school": "Berklee College of Music",
+      "major": "Electronic Production and Design",
+      "specialty": "미디·작곡",
+      "graduation_year": 2023,
+      "location": "대구 수성구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "미디 입문",
+        "비트메이킹",
+        "입시 미디"
+      ],
+      "target_students": [
+        "입시생",
+        "중고등학생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 60000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "싱글 4곡 발매",
+        "청소년 음악 캠프 강사",
+        "영상 콘텐츠 음악 제작"
+      ],
+      "bio": "미디가 처음인 학생도 4주 안에 한 곡을 완성하도록 수업을 설계합니다.",
+      "tags": [
+        "미디 입문",
+        "입시",
+        "대구"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "유진"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-019",
+      "is_sample": true,
+      "name": "안재원",
+      "name_en": "Jaewon Ahn",
+      "school": "Berklee College of Music",
+      "major": "Independent Recording and Production",
+      "specialty": "프로듀싱",
+      "graduation_year": 2021,
+      "location": "서울 마포구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "셀프 프로듀싱",
+        "음원 발매 실무",
+        "믹싱 기초"
+      ],
+      "target_students": [
+        "싱어송라이터 지망생",
+        "인디 뮤지션"
+      ],
+      "hourly_rate_krw": 70000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "독립 레이블 운영 3년",
+        "음원 유통·발매 30여 건",
+        "셀프 프로듀싱 앨범 2장"
+      ],
+      "bio": "곡 완성부터 유통사 등록, 발매 일정까지 혼자 해내는 과정을 안내합니다.",
+      "tags": [
+        "발매",
+        "인디",
+        "셀프 프로듀싱"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "재원"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-020",
+      "is_sample": true,
+      "name": "류다인",
+      "name_en": "Dain Ryu",
+      "school": "Berklee College of Music",
+      "major": "Music Business/Management",
+      "specialty": "음악 비즈니스",
+      "graduation_year": 2017,
+      "location": "서울 강남구",
+      "lesson_mode": "온라인",
+      "subjects": [
+        "음악 산업 진로",
+        "저작권 기초",
+        "아티스트 브랜딩"
+      ],
+      "target_students": [
+        "전공생",
+        "인디 뮤지션",
+        "진로 탐색"
+      ],
+      "hourly_rate_krw": 80000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "음악 레이블 A&R 5년",
+        "해외 투어 매니지먼트",
+        "음악 스타트업 사업개발"
+      ],
+      "bio": "연주 외의 음악 진로를 찾는 분께 산업 구조와 준비 방법을 구체적으로 안내합니다.",
+      "tags": [
+        "진로",
+        "저작권",
+        "A&R"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "다인"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-021",
+      "is_sample": true,
+      "name": "남궁현",
+      "name_en": "Hyun Namgung",
+      "school": "Berklee College of Music",
+      "major": "Music Education",
+      "specialty": "음악교육",
+      "graduation_year": 2016,
+      "location": "인천 연수구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "어린이 피아노",
+        "음악 이론 기초",
+        "청음"
+      ],
+      "target_students": [
+        "초등학생",
+        "중학생",
+        "학부모 상담"
+      ],
+      "hourly_rate_krw": 60000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "국제학교 음악 교사 5년",
+        "어린이 합창단 지도",
+        "음악 교육 과정 개발"
+      ],
+      "bio": "아이가 음악을 좋아하게 만드는 것을 첫 목표로, 연령에 맞는 수업을 합니다.",
+      "tags": [
+        "어린이",
+        "기초",
+        "인천"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "궁현"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-022",
+      "is_sample": true,
+      "name": "전소율",
+      "name_en": "Soyul Jeon",
+      "school": "Berklee College of Music",
+      "major": "Music Therapy",
+      "specialty": "음악치료",
+      "graduation_year": 2018,
+      "location": "서울 송파구",
+      "lesson_mode": "대면",
+      "subjects": [
+        "음악치료 전공 진로 상담",
+        "기타·피아노 반주",
+        "대학원 준비"
+      ],
+      "target_students": [
+        "진로 탐색",
+        "전공생"
+      ],
+      "hourly_rate_krw": 70000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "병원·복지관 음악치료 세션 진행",
+        "음악치료 관련 대학원 수료",
+        "음악치료 워크숍 강사"
+      ],
+      "bio": "음악치료 전공을 고민하는 분께 과정과 실제 현장 이야기를 들려드립니다.",
+      "tags": [
+        "음악치료",
+        "진로",
+        "대학원"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "소율"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-023",
+      "is_sample": true,
+      "name": "고은채",
+      "name_en": "Eunchae Ko",
+      "school": "Berklee College of Music",
+      "major": "Professional Music",
+      "specialty": "보컬·작곡",
+      "graduation_year": 2020,
+      "location": "광주 서구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "보컬",
+        "송라이팅",
+        "무대 퍼포먼스"
+      ],
+      "target_students": [
+        "입시생",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 60000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "뮤지컬 앙상블 출연 3작품",
+        "보컬 그룹 활동",
+        "축가·행사 공연 다수"
+      ],
+      "bio": "노래와 작곡을 함께 배우고 싶은 분께 두 가지를 연결해 가르칩니다.",
+      "tags": [
+        "보컬",
+        "무대",
+        "광주"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "은채"
+      },
+      "rating": null,
+      "review_count": 0
+    },
+    {
+      "id": "sample-024",
+      "is_sample": true,
+      "name": "차민석",
+      "name_en": "Minseok Cha",
+      "school": "Berklee College of Music",
+      "major": "Performance",
+      "specialty": "현악(바이올린)",
+      "graduation_year": 2015,
+      "location": "서울 종로구",
+      "lesson_mode": "대면+온라인",
+      "subjects": [
+        "재즈·팝 바이올린",
+        "스트링 세션",
+        "즉흥연주"
+      ],
+      "target_students": [
+        "전공생",
+        "클래식 전공자",
+        "성인 취미"
+      ],
+      "hourly_rate_krw": 90000,
+      "trial_lesson": true,
+      "trial_minutes": 30,
+      "career": [
+        "스트링 세션 팀 리더",
+        "음원 녹음 200여 곡",
+        "크로스오버 앨범 1장 발매"
+      ],
+      "bio": "클래식만 해온 분이 코드와 즉흥을 익혀 대중음악 세션으로 넓히도록 돕습니다.",
+      "tags": [
+        "스트링",
+        "크로스오버",
+        "세션"
+      ],
+      "languages": [
+        "한국어",
+        "영어"
+      ],
+      "verification": {
+        "diploma_verified": false,
+        "note": "샘플 데이터 — 실제 인물 아님"
+      },
+      "avatar": {
+        "type": "initials",
+        "text": "민석"
+      },
+      "rating": null,
+      "review_count": 0
+    }
+  ]
+}

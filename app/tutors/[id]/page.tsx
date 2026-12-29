@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Avatar, formatWon, placeAndMode, SampleBadge } from "@/components/tutor-bits";
+import { fieldOfMajor } from "@/lib/fields";
+import { getTutor, getTutors } from "@/lib/tutors";
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateStaticParams() {
+  return (await getTutors()).map((t) => ({ id: t.id }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const tutor = await getTutor((await params).id);
+  return tutor ? { title: `${tutor.name} (${tutor.specialty})`, description: tutor.bio } : {};
+}
+
+export default async function TutorPage({ params }: Props) {
+  const tutor = await getTutor((await params).id);
+  if (!tutor) notFound();
+
+  const facts: [string, string][] = [
+    ["시간당 수업료", formatWon(tutor.hourly_rate_krw)],
+    ["체험 레슨", tutor.trial_lesson ? `${tutor.trial_minutes}분 가능` : "없음"],
+    ["지역·방식", placeAndMode(tutor)],
+    ["대상", tutor.target_students.join(", ")],
+    ["언어", tutor.languages.join(", ")],
+  ];
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <Link href="/tutors" className="inline-block py-2 font-medium text-pine underline underline-offset-4">튜터 목록</Link>
+
+      <div className="mt-4 flex items-center gap-5">
+        <Avatar tutor={tutor} large />
+        <div>
+          <div className="flex flex-wrap items-center gap-x-2.5">
+            <h1 className="text-3xl font-extrabold tracking-tight">{tutor.name}</h1>
+            {tutor.is_sample && <SampleBadge />}
+          </div>
+          <p className="mt-1 text-lg font-medium text-pine">{tutor.specialty}</p>
+          <p className="text-sm text-muted">{fieldOfMajor(tutor.major)?.label}</p>
+        </div>
+      </div>
+
+      <p className="mt-6 text-lg leading-relaxed">{tutor.bio}</p>
+
+      <dl className="panel mt-6 divide-y divide-line py-1! sm:py-2!">
+        {facts.map(([k, v]) => (
+          <div key={k} className="flex gap-4 py-3.5">
+            <dt className="w-24 shrink-0 text-muted">{k}</dt>
+            <dd className="font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <Section title="수업 과목">
+        <ul className="flex flex-wrap gap-2">
+          {tutor.subjects.map((s) => (
+            <li key={s} className="rounded-md bg-pine-soft px-3 py-1.5 font-medium text-pine-deep">{s}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="학력">
+        <p className="font-medium">버클리음대 졸업, {tutor.graduation_year}년</p>
+        <p className="text-muted">{tutor.major}</p>
+        <p className="mt-2 text-sm font-semibold">
+          {tutor.verification.diploma_verified ? "졸업 확인" : "졸업 서류 확인 전"}
+        </p>
+      </Section>
+
+      <Section title="경력">
+        <ul className="list-disc space-y-1.5 pl-5 marker:text-pine">
+          {tutor.career.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+        <p className="mt-3 text-sm text-muted">경력은 튜터 본인이 작성한 내용입니다.</p>
+      </Section>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-9">
+      <h2 className="mb-3 text-xl font-bold">{title}</h2>
+      {children}
+    </section>
+  );
+}

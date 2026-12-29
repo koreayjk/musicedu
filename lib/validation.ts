@@ -1,0 +1,55 @@
+import { FIELDS, MAJORS } from "./fields.ts";
+
+export type FormState = { errors: Record<string, string>; message?: string };
+
+export const PROOF_MAX_BYTES = 10 * 1024 * 1024;
+export const PROOF_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+
+const text = (d: FormData, key: string) => {
+  const v = d.get(key);
+  return typeof v === "string" ? v.trim() : "";
+};
+
+function checkLengths(d: FormData, limits: Record<string, number>) {
+  const errors: Record<string, string> = {};
+  for (const [key, max] of Object.entries(limits))
+    if (text(d, key).length > max) errors[key] = `${max}자 이내로 적어 주세요.`;
+  return errors;
+}
+
+export function validateLessonRequest(d: FormData) {
+  const errors = checkLengths(d, {
+    student_name: 50, contact: 100, guardian_name: 50, goal: 200, preferred_time: 200, message: 1000,
+  });
+  if (!text(d, "student_name")) errors.student_name = "이름을 적어 주세요.";
+  if (!text(d, "contact")) errors.contact = "전화번호나 카카오톡 ID를 적어 주세요.";
+  if (!FIELDS.some((f) => f.id === text(d, "field"))) errors.field = "희망 분야를 골라 주세요.";
+  if (d.get("is_minor") === "on" && !text(d, "guardian_name"))
+    errors.guardian_name = "미성년 학생은 보호자 이름이 필요합니다.";
+  if (d.get("privacy_agreed") !== "on")
+    errors.privacy_agreed = "개인정보 수집에 동의해야 신청할 수 있습니다.";
+  return errors;
+}
+
+export function validateTutorApplication(d: FormData, thisYear = new Date().getFullYear()) {
+  const errors = checkLengths(d, {
+    name: 50, email: 200, phone: 30, specialty: 50, career: 2000, bio: 1000,
+  });
+  if (!text(d, "name")) errors.name = "이름을 적어 주세요.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text(d, "email")))
+    errors.email = "이메일 주소를 확인해 주세요.";
+  if (!MAJORS.includes(text(d, "major"))) errors.major = "전공을 골라 주세요.";
+  const year = text(d, "graduation_year");
+  if (!/^\d{4}$/.test(year) || +year < 1950 || +year > thisYear)
+    errors.graduation_year = "졸업연도 네 자리를 적어 주세요. (예: 2019)";
+  if (!text(d, "specialty")) errors.specialty = "가르칠 분야를 적어 주세요.";
+  if (d.get("privacy_agreed") !== "on")
+    errors.privacy_agreed = "개인정보 수집에 동의해야 지원할 수 있습니다.";
+  return errors;
+}
+
+export function validateProof(file: { size: number; type: string } | null): string | undefined {
+  if (!file || file.size === 0) return "졸업장 또는 성적증명서 사본을 첨부해 주세요.";
+  if (!PROOF_TYPES.includes(file.type)) return "PDF, JPG, PNG 파일만 첨부할 수 있습니다.";
+  if (file.size > PROOF_MAX_BYTES) return "10MB 이하 파일만 첨부할 수 있습니다.";
+}

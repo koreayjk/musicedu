@@ -1,0 +1,48 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --color-paper: #f4f6f5;
+  --color-ink: #15211d;
+  --color-muted: #55635d;
+  --color-line: #d9e0dc;
+  --color-pine: #0e5545;
+  --color-pine-deep: #0a4034;
+  --color-pine-soft: #e3eeea;
+  --color-sample: #8a4b00;
+  --color-sample-soft: #fdf0d9;
+  --color-danger: #b3261e;
+  --color-kakao: #fee500;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 7rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  button, select, summary, input[type="checkbox"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-semibold transition-colors;
+  }
+  .btn-primary { @apply bg-pine text-white hover:bg-pine-deep disabled:opacity-60; }
+  .btn-kakao { @apply bg-kakao text-[#191600] hover:bg-[#f5dc00]; }
+  /* 16px text keeps iOS from zooming in on focus. */
+  .control {
+    @apply block min-h-12 w-full rounded-lg border border-[#8b9992] bg-white px-3.5 py-2.5 text-base placeholder:text-[#6b7872] aria-invalid:border-danger;
+  }
+  .panel { @apply rounded-xl border border-line bg-white p-5 sm:p-6; }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel
+.DS_Store
+
+# Internal business plan: keep out while the repository is public
+docs/PRD.md
